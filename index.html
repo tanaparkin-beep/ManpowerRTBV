@@ -1138,7 +1138,7 @@ function coverageTable(groups, showTor=true){
     }).join('');
     return `${groups.length>1?`<tr class="grp"><td colspan="${showTor?6:5}"><span>${esc(g.label||g.name)}</span></td></tr>`:''}${body}`;
   }).join('');
-  return `<table class="pt coverage-table"><tr><th>ตำแหน่ง</th>${showTor?'<th>TOR</th>':''}<th>PE</th><th>BU</th><th>Actual</th><th>ขาด / เกิน</th></tr>${rows}<tr class="sum"><td>รวม</td>${showTor?`<td>${torTotal}</td>`:''}<td>${peTotal}</td><td>${buTotal}</td><td>${actualTotal}</td><td class="${buTotal!==actualTotal?'neg':''}">${gapText(buTotal-actualTotal)}</td></tr></table><div class="coverage-note">เปรียบเทียบ BU กับ Actual ตามตำแหน่งจริง · ขาด / เกิน = BU − Actual · กดตำแหน่งดูรายชื่อ</div>`;
+  return `<table class="pt coverage-table"><tr><th>ตำแหน่ง</th>${showTor?'<th>TOR</th>':''}<th>PE</th><th>BU</th><th>Actual</th><th>ขาด / เกิน</th></tr>${rows}<tr class="sum"><td>รวม</td>${showTor?`<td>${torTotal}</td>`:''}<td>${peTotal}</td><td>${buTotal}</td><td>${actualTotal}</td><td class="${buTotal!==actualTotal?'neg':''}">${gapText(buTotal-actualTotal)}</td></tr></table>`;
 }
 function torBaselineTable(cards, groupName = 'ตำแหน่ง'){
   const totals = new Map();
