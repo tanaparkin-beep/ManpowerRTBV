@@ -488,6 +488,60 @@ body.scope-esm5 .salbox.scoped-sum{display:flex!important}body.scope-esm5.nosal 
 .chart[data-code="ALL"] .work-group>.col{flex:0 0 auto;height:auto;min-height:0;padding-bottom:10px}
 .chart[data-code="ALL"] .work-group>.col>.col-body{flex:0 0 auto}
 .chart[data-code="ALL"] .work-group>.col>.col-body>.card{flex:0 0 auto;height:auto;min-height:0}
+
+/* Clear, measured connectors and consistent spacing in the combined chart. */
+.chart[data-code="ALL"]{position:relative;padding:12px 24px 28px}
+.chart[data-code="ALL"] .branch-row{padding-top:30px;gap:20px}
+.chart[data-code="ALL"] .branch-row>*::before,.chart[data-code="ALL"] .branch-row>*::after{display:none}
+.chart[data-code="ALL"] .col-body::after,.chart[data-code="ALL"] .col-heads::after{display:none}
+.chart[data-code="ALL"] .work-groups{gap:40px}
+.chart[data-code="ALL"] .work-group>.col{width:300px;height:270px;min-height:270px;flex:0 0 auto}
+.chart[data-code="ALL"] .work-group>.col>.col-body{align-items:center}
+.chart[data-code="ALL"] .work-group>.col>.col-body>.card{width:278px}
+.chart[data-code="ALL"] .civil-type-label{width:300px;height:48px}
+.chart[data-code="ALL"] .project-label{width:220px;height:44px}
+.chart[data-code="ALL"] .support-project-types>.branch:nth-child(2){padding-top:78px}
+.chart[data-code="ALL"] .support-project-types>.branch:nth-child(2)>.civil-type-label{width:240px;height:44px}
+.chart[data-code="ALL"] .esm1-project-breakdown{gap:10px}
+.chart[data-code="ALL"] .project-hc-card{width:126px;height:100px;padding:8px 4px}
+.chart[data-code="ALL"] .project-hc-card .pill{font-size:10px;padding:3px 4px}
+.chart[data-code="ALL"] .project-hc-name{font-size:14px}
+.overview-connectors{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:0}
+.overview-connectors path{fill:none;stroke:#6C8F87;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .overview-connectors path{stroke:#90B6AC}
+.chart[data-code="ALL"] .tier,.chart[data-code="ALL"] .branch-row{position:relative;z-index:1}
+
+/* Equal dimensions for peer blocks throughout the organization overview. */
+.chart[data-code="ALL"]{--overview-card-width:240px;--overview-card-height:178px;--overview-label-height:48px}
+.chart[data-code="ALL"] .scard,.chart[data-code="ALL"] .project-acting-card,.chart[data-code="ALL"] .project-hc-card,.chart[data-code="ALL"]>.tier>.card{box-sizing:border-box;width:var(--overview-card-width);height:var(--overview-card-height);min-height:var(--overview-card-height);max-height:var(--overview-card-height)}
+.chart[data-code="ALL"] .civil-type-label,.chart[data-code="ALL"] .project-label,.chart[data-code="ALL"] .support-project-types>.branch:nth-child(2)>.civil-type-label{box-sizing:border-box;width:var(--overview-card-width);height:var(--overview-label-height);min-height:var(--overview-label-height)}
+.chart[data-code="ALL"] .work-group>.col{width:260px;height:270px;min-height:270px}
+.chart[data-code="ALL"] .work-group>.col>.col-body>.card{width:240px;height:178px;min-height:178px}
+.chart[data-code="ALL"] .project-hc-card{padding:14px;gap:20px}
+.chart[data-code="ALL"] .project-hc-name{font-size:16px}
+.chart[data-code="ALL"] .project-hc-card .pill{font-size:12px;padding:4px 6px}
+.chart[data-code="ALL"] .esm1-project-breakdown{gap:20px}
+.chart[data-code="ALL"] .esm1-project-breakdown{flex-direction:column;align-items:center;gap:30px}
+
+.chart[data-code="ALL"]>.tier>.card{width:360px;height:300px;min-height:300px;max-height:300px;padding:18px 22px;border-left-width:6px}
+.chart[data-code="ALL"]>.tier>.card .p-name{font-size:22px;line-height:1.4;font-weight:700;min-height:54px}
+.chart[data-code="ALL"]>.tier>.card .p-role{font-size:18px;line-height:1.5}
+.chart[data-code="ALL"]>.tier>.card .p-hdr{font-size:12px;margin-top:14px}
+.chart[data-code="ALL"]>.tier>.card .p-id{font-size:12px}
+
+/* Structure overview: five cards above, four below on desktop. */
+#grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:stretch}
+#grid .ov{min-width:0;padding:18px;gap:10px;border-radius:12px}
+#grid .ov-name{font-size:17px;line-height:1.35}
+#grid .ov-en{font-size:11px}
+#grid .ov-hc{font-size:28px}
+#grid .ov-stats{font-size:12px;flex-wrap:wrap}
+#grid .pt th{font-size:12px;padding:5px 2px}
+#grid .pt td{font-size:13px;padding:5px 2px}
+#grid .pt tr.grp span{font-size:13px}
+@media(max-width:1199px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:799px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:539px){#grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="gate" id="gate" hidden>
   <form class="gate-box" id="pwform" autocomplete="off">
@@ -855,7 +909,8 @@ function chartAllHtml(){
     s.branches.forEach(b => { const cs=[b.head,...b.cols.flatMap(allCards)].filter(visibleCard); if(cs.length)units.push(unitCard(b.dept||b.en||'สายงาน',b.en&&b.dept?b.en:null,cs)); });
     s.cols.forEach(c => { const cs=allCards(c).filter(visibleCard); if(cs.length)units.push(unitCard(c.name,null,cs)); });
     if (s.support) { const cs=allCards(s.support).filter(visibleCard); if(cs.length)units.push(unitCard('Support','SAFETY & ADMIN',cs)); }
-    const projectBreakdown = s.code==='ESM1' ? `<div class="branch-row esm1-project-breakdown">${['IRDN','MA CCTV','OCC'].map(name=>{const column=s.cols.find(c=>c.name===name);const slots=column?allCards(column):[];const actual=slots.filter(displayedOccupant).length;const hc=slots.length;return `<div class="branch"><div class="project-hc-card"><div class="project-hc-name">${esc(name)}</div><div class="col-stats"><span class="pill hc">HC ${hc}</span><span class="pill act">A ${actual}</span><span class="pill vac"${hc===actual?' data-zero="1"':''}>V ${hc-actual}</span></div></div></div>`;}).join('')}</div>` : '';
+    const projectUnits = s.code==='ESM1' ? [['IRDN','IRDN'],['MA CCTV','MA CCTV'],['OCC','OCC']] : s.code==='FM1' ? [['Toyota','TOYOTATSUSHO'],['MA CU','MA CU']] : [];
+    const projectBreakdown = projectUnits.length ? `<div class="branch-row esm1-project-breakdown">${projectUnits.map(([name,sourceName])=>{const column=s.cols.find(c=>c.name===sourceName);const slots=column?allCards(column):[];const actual=slots.filter(displayedOccupant).length;const hc=slots.length;return `<div class="branch"><div class="project-hc-card"><div class="project-hc-name">${esc(name)}</div><div class="col-stats"><span class="pill hc">HC ${hc}</span><span class="pill act">A ${actual}</span><span class="pill vac"${hc===actual?' data-zero="1"':''}>V ${hc-actual}</span></div></div></div>`;}).join('')}</div>` : '';
     return `<div class="branch allcol" data-structure="${s.code}"><div class="scard" data-goto="${s.code}" title="เปิดผัง ${esc(s.name)}" tabindex="0" role="button">
         <div class="sc-m">${mgrSlot ? (mgr ? `<span class="dot" style="background:${rc('Manager')}"></span>${esc(mgr.name)}` : `<span class="dot" style="background:var(--vacant)"></span><span style="color:var(--vacant)">Manager · ว่าง</span>`) : (s.code==='CTR' ? 'ขึ้นตรง Head of RTB' : '—')}</div>
         <div class="sc-position">${esc(s.code==='ESM6'?'Act.Manager':mgrSlot?.pos||'—')}</div>
@@ -869,7 +924,7 @@ function chartAllHtml(){
     return `<div class="branch"><div class="col-head civil-type-label project-label ${tone}"><div class="col-name">${esc(label)}</div></div>${children?`<div class="branch-row">${children}</div>`:label==='New Project'?`<div class="branch-row"><div class="branch allcol"><div class="scard empty-project-card" aria-label="New Project · ยังไม่มีข้อมูล"></div></div></div>`:''}</div>`;
   };
   let html = `<div class="chart" data-code="ALL">`;
-  if (head) html += `<div class="tier-lab">Head of RTB · 1</div><div class="tier">${card(head, true)}</div>`;
+  if (head) html += `<div class="tier">${card(head, true)}</div>`;
   const mainGroups = ['Facility Management','Project Speacial / Bidding'];
   html += `<div class="branch-row work-groups">${mainGroups.map((name,index)=>{
     const group = ctr?.cols.find(c=>c.name===name);
@@ -923,10 +978,43 @@ function renderPanel(){
 const ZOOM_KEY = 'rtb-org-zoom-v1';
 let zoom = (() => { try { return JSON.parse(localStorage.getItem(ZOOM_KEY)) || {mode:'fitw', scale:1}; } catch(e){ return {mode:'fitw', scale:1}; } })();
 function saveZoom(){ try { localStorage.setItem(ZOOM_KEY, JSON.stringify(zoom)); } catch(e){} }
+function drawOverviewConnectors(ch){
+  if(ch.dataset.code!=='ALL')return;
+  ch.querySelector(':scope > .overview-connectors')?.remove();
+  const groups=[...ch.querySelectorAll(':scope > .work-groups > .work-group')];
+  const groupNodes=groups.map(g=>g.querySelector(':scope > .col')).filter(Boolean);
+  const root=ch.querySelector(':scope > .tier > .card');
+  if(root&&groupNodes.length){root.style.left='0px';const cb=ch.getBoundingClientRect();const centers=groupNodes.map(n=>{const b=n.getBoundingClientRect();return b.left+b.width/2-cb.left;});const rb=root.getBoundingClientRect();root.style.position='relative';root.style.left=(centers.reduce((a,n)=>a+n,0)/centers.length-(rb.left+rb.width/2-cb.left))+'px';}
+  const bounds=ch.getBoundingClientRect(),ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');svg.classList.add('overview-connectors');svg.setAttribute('width',ch.scrollWidth);svg.setAttribute('height',ch.scrollHeight);svg.setAttribute('aria-hidden','true');
+  const point=n=>{const r=n.getBoundingClientRect();return {x:r.left+r.width/2-bounds.left,top:r.top-bounds.top,bottom:r.bottom-bounds.top};};
+  const mainNode=el=>el.matches('.col,.col-head,.scard,.project-acting-card,.project-hc-card,.card')?el:[...el.children].find(n=>n.matches('.col,.col-head,.scard,.project-acting-card,.project-hc-card,.card'));
+  ch.querySelectorAll('.branch-row').forEach(row=>{
+    const children=[...row.children].map(mainNode).filter(n=>n&&n.getBoundingClientRect().height);
+    if(!children.length)return;
+    const host=row.parentElement;let parent;
+    if(host===ch)parent=root;else{const previous=[...host.children].slice(0,[...host.children].indexOf(row));parent=previous.reverse().map(mainNode).find(Boolean);}
+    if(!parent)return;
+    if(row.classList.contains('esm1-project-breakdown')){
+      let previous=parent;
+      children.forEach(child=>{const p=point(previous),c=point(child);const path=document.createElementNS(ns,'path');path.setAttribute('d',`M ${p.x} ${p.bottom} V ${c.top}`);svg.appendChild(path);previous=child;});
+      return;
+    }
+    const p=point(parent),cs=children.map(point),top=Math.min(...cs.map(c=>c.top));
+    if(top<=p.bottom)return;
+    const bus=p.bottom+(top-p.bottom)/2;
+    let d=`M ${p.x} ${p.bottom} V ${bus}`;
+    const xs=[p.x,...cs.map(c=>c.x)];d+=` M ${Math.min(...xs)} ${bus} H ${Math.max(...xs)}`;
+    cs.forEach(c=>d+=` M ${c.x} ${bus} V ${c.top}`);
+    const path=document.createElementNS(ns,'path');path.setAttribute('d',d);svg.appendChild(path);
+  });
+  ch.prepend(svg);
+}
 function applyZoom(){
   document.querySelectorAll('.zoomwrap').forEach(wrap => {
     const ch = wrap.querySelector('.chart'); if (!ch) return;
     ch.style.transform = 'none'; wrap.style.height = 'auto';
+    drawOverviewConnectors(ch);
     const cw = ch.scrollWidth, chh = ch.scrollHeight, pw = wrap.clientWidth;
     let s = zoom.scale;
     if (zoom.mode === 'fitw') s = Math.min(1, pw / cw);
