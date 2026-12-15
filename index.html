@@ -647,6 +647,15 @@ html body #pwform,html body #pwform *{font-size:16px!important}
 .chart[data-code="ALL"] .project-support-staff{gap:14px}
 .chart[data-code="ALL"] .col-stats{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .chart[data-code="ALL"] .col-stats .pill{line-height:1.25;padding:4px 7px;border-radius:5px}
+
+/* Combined overview shows one position without employee IDs or comparisons. */
+.chart[data-code="ALL"] .p-id,
+.chart[data-code="ALL"] .p-hdr,
+.chart[data-code="ALL"] .p-role .hrp,
+.chart[data-code="ALL"] .p-sal,
+.chart[data-code="ALL"] .p-extra{display:none!important}
+.chart[data-code="ALL"]>.tier>.card .p-role{display:block;margin-top:14px}
+.chart[data-code="ALL"]>.tier>.card .p-role .torp{display:block;color:var(--ink);font-weight:600}
 </style>
 <div class="gate" id="gate" hidden>
   <form class="gate-box" id="pwform" autocomplete="off">
