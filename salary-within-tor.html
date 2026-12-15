@@ -607,6 +607,12 @@ html body #pwform,html body #pwform *{font-size:16px!important}
 .chart[data-code="ALL"] .scard.overview-vacant,
 .chart[data-code="ALL"] .project-acting-card{border:2px dashed var(--brand);border-radius:8px}
 .chart[data-code="ALL"] .scard.overview-vacant:hover{border-color:var(--brand)}
+
+/* Team cards report visually to the Project Support manager. */
+.chart[data-code="ALL"] .project-support-staff{position:relative;width:240px;padding-top:32px;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.chart[data-code="ALL"] .project-support-staff::before{content:"";position:absolute;left:50%;top:0;height:28px;border-left:3px solid #6C8F87}
+.chart[data-code="ALL"] .project-support-staff>.card{width:240px;flex:none}
+.chart[data-code="ALL"] .project-support-staff>.rlab{margin-top:10px}
 </style>
 <div class="gate" id="gate" hidden>
   <form class="gate-box" id="pwform" autocomplete="off">
@@ -1003,7 +1009,7 @@ function chartAllHtml(){
     const group = ctr?.cols.find(c=>c.name===name);
     const content = group ? colHtml({...overviewGroup(group),name:name==='Project Speacial / Bidding'?'Project Support & Special Project':name==='Facility Management'?'Facility Engineering':name},TONES[(index===0?0:2)%TONES.length]) : `<div class="col"><div class="col-head">${esc(name)}</div></div>`;
     const children = name==='Facility Management' ? `<div class="branch-row facility-types"><div class="branch"><div class="col-head civil-type-label t-blue"><div class="col-name">Rapid Transit System Business</div></div><div class="branch-row work-projects">${['IBL','BLE','MRTA Network'].map(label=>projectBox(label,'t-blue')).join('')}</div></div><div class="branch"><div class="col-head civil-type-label t-brown"><div class="col-name">Building Services Business</div></div><div class="branch-row work-projects">${['GCC','MA CU / Toyota','Cloud11','Forestia'].map(label=>projectBox(label,'t-brown')).join('')}</div></div></div>` : '';
-    const supportChildren = name==='Project Speacial / Bidding' ? `<div class="branch-row support-project-types"><div class="branch"><div class="col-head civil-type-label t-blue"><div class="col-name">Special Project</div></div><div class="branch-row special-projects">${projectBox('ORL','t-blue')}${projectBox('Project Lotus','t-blue')}</div></div><div class="branch"><div class="col-head civil-type-label t-brown"><div class="col-name">Project Support</div></div><div class="branch-row"><div class="project-acting-card" style="border-left-style:dashed"><div class="project-manager-name">Vacant</div><div>Manager</div><div class="h2sub">แสดงไว้ก่อน · ไม่นับ HC</div></div></div></div></div>` : '';
+    const supportChildren = name==='Project Speacial / Bidding' ? `<div class="branch-row support-project-types"><div class="branch"><div class="col-head civil-type-label t-blue"><div class="col-name">Special Project</div></div><div class="branch-row special-projects">${projectBox('ORL','t-blue')}${projectBox('Project Lotus','t-blue')}</div></div><div class="branch"><div class="col-head civil-type-label t-brown"><div class="col-name">Project Support</div></div><div class="branch-row"><div class="branch project-support-branch"><div class="project-acting-card" style="border-left-style:dashed"><div class="project-manager-name">Vacant</div><div>Manager</div><div class="h2sub">แสดงไว้ก่อน · ไม่นับ HC</div></div><div class="project-support-staff">${cardList(allCards(group||{cards:[],heads:[],subs:[]}).filter(c=>!visibleCard(c)))}</div></div></div></div></div>` : '';
     return `<div class="branch work-group">${content}${children}${supportChildren}</div>`;
   }).join('')}</div>`;
   html += DATA.some(s=>!assigned.has(s.code) && !['CTR','PCS'].includes(s.code)) ? `<div class="h2sub structure-pending">Structure ปัจจุบัน · ยังไม่ได้จัดเข้ากลุ่มงาน</div><div class="branch-row">` : `<div class="branch-row" hidden>`;
