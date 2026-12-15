@@ -625,6 +625,15 @@ html body #pwform,html body #pwform *{font-size:16px!important}
 .chart[data-code="ALL"] .p-extra{display:none!important}
 .chart[data-code="ALL"]>.tier>.card .p-role{display:block;margin-top:14px}
 .chart[data-code="ALL"]>.tier>.card .p-role .torp{display:block;color:var(--ink);font-weight:600}
+
+/* Detail cards reserve enough horizontal space for two unbroken position labels. */
+.chart:not([data-code="ALL"]) .col{flex:0 0 auto;min-width:380px}
+.chart:not([data-code="ALL"]) .card{box-sizing:border-box;width:max-content;min-width:360px;max-width:none;padding:12px 14px}
+.chart:not([data-code="ALL"]) .p-role{display:flex;flex-wrap:nowrap;gap:20px;align-items:baseline;white-space:nowrap}
+.chart:not([data-code="ALL"]) .p-role>span{white-space:nowrap;word-break:normal;overflow-wrap:normal;flex-shrink:0}
+.chart:not([data-code="ALL"]) .p-name{line-height:1.45;min-height:46px;padding-right:4px}
+.chart:not([data-code="ALL"]) .p-hdr{letter-spacing:0;margin-top:8px}
+.chart:not([data-code="ALL"]) .qb{margin-top:12px}
 </style>
 <div class="gate" id="gate" hidden>
   <form class="gate-box" id="pwform" autocomplete="off">
