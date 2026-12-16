@@ -1,7 +1,7 @@
 {
   "version": "2026-11-06",
   "locked": true,
-  "totalNeed": 469,
+  "totalNeed": 468,
   "structures": [
     {
       "code": "CTR",
@@ -4666,7 +4666,7 @@
     },
     {
       "code": "MQDC",
-      "headcount": 13,
+      "headcount": 12,
       "needPlan": null,
       "slots": [
         {
@@ -4728,15 +4728,10 @@
           "id": "MQDC-012",
           "position": "รอระบุตำแหน่ง",
           "unit": "/MQDC Premium Care"
-        },
-        {
-          "id": "MQDC-013",
-          "position": "รอระบุตำแหน่ง",
-          "unit": "/MQDC Premium Care"
         }
       ],
       "tor": {
-        "total": 13,
+        "total": 12,
         "cards": [
           {
             "id": "MQDC-001",
@@ -4785,10 +4780,6 @@
           {
             "id": "MQDC-012",
             "pos": "รอระบุตำแหน่ง"
-          },
-          {
-            "id": "MQDC-013",
-            "pos": "รอระบุตำแหน่ง"
           }
         ]
       }
@@ -4808,5 +4799,5 @@
       "CTR"
     ]
   },
-  "sha256": "fd45650f95b7c035bb9af50eacf611b8feb5872012a71de153b44d4fd2e208d4"
+  "sha256": "2229432837b046e5136a3ee47941920da6ff8bd923f2ca3c193a700b92a61389"
 }
