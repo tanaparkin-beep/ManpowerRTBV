@@ -1,0 +1,4746 @@
+{
+  "version": "2026-11-06",
+  "locked": true,
+  "totalNeed": 463,
+  "structures": [
+    {
+      "code": "CTR",
+      "headcount": 9,
+      "needPlan": null,
+      "slots": [
+        {
+          "id": "CTR-001",
+          "position": "Head of RTB",
+          "unit": ""
+        },
+        {
+          "id": "CTR-003",
+          "position": "PMO",
+          "unit": "/Project Support & Special Project/Project Support"
+        },
+        {
+          "id": "PCS-001",
+          "position": "Technical Advisor",
+          "unit": "/Project Support & Special Project/Project Support"
+        },
+        {
+          "id": "PCS-002",
+          "position": "Sr.Engineer",
+          "unit": "/Project Support & Special Project/Project Support"
+        },
+        {
+          "id": "CTR-002",
+          "position": "Sr.Engineer",
+          "unit": "/Project Support & Special Project/Project Support"
+        },
+        {
+          "id": "PCS-003",
+          "position": "Sr.Officer",
+          "unit": "/Project Support & Special Project/Project Support"
+        },
+        {
+          "id": "PCS-004",
+          "position": "Sr.Technician",
+          "unit": "/Project Support & Special Project/Project Support"
+        },
+        {
+          "id": "CTR-004",
+          "position": "Officer",
+          "unit": "/Project Support & Special Project/Project Support"
+        },
+        {
+          "id": "ESM1-034",
+          "position": "Officer",
+          "unit": "/Project Support & Special Project/Project Support"
+        }
+      ],
+      "tor": {
+        "total": 0,
+        "cards": []
+      }
+    },
+    {
+      "code": "ESM1",
+      "headcount": 34,
+      "needPlan": null,
+      "slots": [
+        {
+          "id": "ESM1-001",
+          "position": "Manager",
+          "unit": ""
+        },
+        {
+          "id": "ESM1-002",
+          "position": "Sr.Engineer",
+          "unit": "/IRDN"
+        },
+        {
+          "id": "ESM1-003",
+          "position": "Sr.Technician",
+          "unit": "/IRDN/ทีมช่าง"
+        },
+        {
+          "id": "ESM1-004",
+          "position": "Technician",
+          "unit": "/IRDN/ทีมช่าง"
+        },
+        {
+          "id": "ESM1-005",
+          "position": "Technician",
+          "unit": "/IRDN/ทีมช่าง"
+        },
+        {
+          "id": "ESM1-006",
+          "position": "Technician",
+          "unit": "/IRDN/ทีมช่าง"
+        },
+        {
+          "id": "ESM1-007",
+          "position": "Technician",
+          "unit": "/IRDN/ทีมช่าง"
+        },
+        {
+          "id": "ESM1-008",
+          "position": "Technician",
+          "unit": "/IRDN/ทีมช่าง"
+        },
+        {
+          "id": "ESM1-009",
+          "position": "Technician",
+          "unit": "/IRDN/ทีมช่าง"
+        },
+        {
+          "id": "ESM1-010",
+          "position": "Technician",
+          "unit": "/IRDN/ทีมช่าง"
+        },
+        {
+          "id": "ESM1-011",
+          "position": "Sr.Engineer",
+          "unit": "/MA CCTV"
+        },
+        {
+          "id": "ESM1-012",
+          "position": "Engineer",
+          "unit": "/MA CCTV/ทีมช่าง"
+        },
+        {
+          "id": "ESM1-013",
+          "position": "Technician",
+          "unit": "/MA CCTV/ทีมช่าง"
+        },
+        {
+          "id": "ESM1-014",
+          "position": "Technician",
+          "unit": "/MA CCTV/ทีมช่าง"
+        },
+        {
+          "id": "ESM1-015",
+          "position": "Engineer",
+          "unit": "/MA CCTV/ทีมช่าง"
+        },
+        {
+          "id": "ESM1-016",
+          "position": "Technician",
+          "unit": "/MA CCTV/ทีมช่าง"
+        },
+        {
+          "id": "ESM1-017",
+          "position": "Technician",
+          "unit": "/MA CCTV/ทีมช่าง"
+        },
+        {
+          "id": "ESM1-OCC-HEAD",
+          "position": "Sr.Engineer",
+          "unit": "/OCC"
+        },
+        {
+          "id": "ESM1-018",
+          "position": "Officer",
+          "unit": "/OCC/สายสีเหลือง"
+        },
+        {
+          "id": "ESM1-019",
+          "position": "Officer",
+          "unit": "/OCC/สายสีเหลือง"
+        },
+        {
+          "id": "ESM1-020",
+          "position": "Officer",
+          "unit": "/OCC/สายสีเหลือง"
+        },
+        {
+          "id": "ESM1-021",
+          "position": "Officer",
+          "unit": "/OCC/สายสีเหลือง"
+        },
+        {
+          "id": "ESM1-022",
+          "position": "Officer",
+          "unit": "/OCC/สายสีชมพู"
+        },
+        {
+          "id": "ESM1-023",
+          "position": "Officer",
+          "unit": "/OCC/สายสีชมพู"
+        },
+        {
+          "id": "ESM1-024",
+          "position": "Officer",
+          "unit": "/OCC/สายสีชมพู"
+        },
+        {
+          "id": "ESM1-025",
+          "position": "Officer",
+          "unit": "/OCC/สายสีชมพู"
+        },
+        {
+          "id": "ESM1-026",
+          "position": "Officer",
+          "unit": "/OCC/สายสีน้ำเงิน"
+        },
+        {
+          "id": "ESM1-027",
+          "position": "Officer",
+          "unit": "/OCC/สายสีน้ำเงิน"
+        },
+        {
+          "id": "ESM1-028",
+          "position": "Officer",
+          "unit": "/OCC/สายสีน้ำเงิน"
+        },
+        {
+          "id": "ESM1-029",
+          "position": "Officer",
+          "unit": "/OCC/สายสีน้ำเงิน"
+        },
+        {
+          "id": "ESM1-030",
+          "position": "Officer",
+          "unit": "/OCC/สายสีม่วง"
+        },
+        {
+          "id": "ESM1-031",
+          "position": "Officer",
+          "unit": "/OCC/สายสีม่วง"
+        },
+        {
+          "id": "ESM1-032",
+          "position": "Officer",
+          "unit": "/OCC/สายสีม่วง"
+        },
+        {
+          "id": "ESM1-033",
+          "position": "Officer",
+          "unit": "/OCC/สายสีม่วง"
+        }
+      ],
+      "tor": {
+        "total": 42,
+        "cards": [
+          {
+            "id": "ESM1-001",
+            "pos": "Manager"
+          },
+          {
+            "id": "ESM1-002",
+            "pos": "Sr.Engineer"
+          },
+          {
+            "id": "ESM1-003",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "ESM1-004",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM1-005",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM1-006",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM1-007",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM1-008",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM1-009",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM1-010",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM1-011",
+            "pos": "Sr.Engineer"
+          },
+          {
+            "id": "ESM1-012",
+            "pos": "Engineer"
+          },
+          {
+            "id": "ESM1-013",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM1-014",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM1-015",
+            "pos": "Engineer"
+          },
+          {
+            "id": "ESM1-016",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM1-017",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM1-CCTV-06",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM1-CCTV-07",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM1-CCTV-08",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM1-CCTV-09",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM1-CCTV-10",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM1-CCTV-11",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM1-CCTV-12",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM1-OCC-HEAD",
+            "pos": "Sr.Engineer"
+          },
+          {
+            "id": "ESM1-018",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-019",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-020",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-021",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-022",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-023",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-024",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-025",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-026",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-027",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-028",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-029",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-030",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-031",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-032",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-033",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM1-034",
+            "pos": "Officer"
+          }
+        ],
+        "groups": [
+          {
+            "name": "ชั้นบริหาร",
+            "cards": [
+              {
+                "id": "ESM1-001",
+                "pos": "Manager"
+              }
+            ]
+          },
+          {
+            "name": "IRDN",
+            "cards": [
+              {
+                "id": "ESM1-002",
+                "pos": "Sr.Engineer"
+              },
+              {
+                "id": "ESM1-003",
+                "pos": "Sr.Technician"
+              },
+              {
+                "id": "ESM1-004",
+                "pos": "Technician"
+              },
+              {
+                "id": "ESM1-005",
+                "pos": "Technician"
+              },
+              {
+                "id": "ESM1-006",
+                "pos": "Technician"
+              },
+              {
+                "id": "ESM1-007",
+                "pos": "Technician"
+              },
+              {
+                "id": "ESM1-008",
+                "pos": "Technician"
+              },
+              {
+                "id": "ESM1-009",
+                "pos": "Technician"
+              },
+              {
+                "id": "ESM1-010",
+                "pos": "Technician"
+              }
+            ]
+          },
+          {
+            "name": "CCTV",
+            "cards": [
+              {
+                "id": "ESM1-011",
+                "pos": "Sr.Engineer"
+              },
+              {
+                "id": "ESM1-012",
+                "pos": "Engineer"
+              },
+              {
+                "id": "ESM1-013",
+                "pos": "Technician"
+              },
+              {
+                "id": "ESM1-014",
+                "pos": "Technician"
+              },
+              {
+                "id": "ESM1-015",
+                "pos": "Engineer"
+              },
+              {
+                "id": "ESM1-016",
+                "pos": "Technician"
+              },
+              {
+                "id": "ESM1-017",
+                "pos": "Technician"
+              },
+              {
+                "id": "TOR-ESM1-CCTV-06",
+                "pos": "Technician"
+              },
+              {
+                "id": "TOR-ESM1-CCTV-07",
+                "pos": "Technician"
+              },
+              {
+                "id": "TOR-ESM1-CCTV-08",
+                "pos": "Technician"
+              },
+              {
+                "id": "TOR-ESM1-CCTV-09",
+                "pos": "Technician"
+              },
+              {
+                "id": "TOR-ESM1-CCTV-10",
+                "pos": "Technician"
+              },
+              {
+                "id": "TOR-ESM1-CCTV-11",
+                "pos": "Technician"
+              },
+              {
+                "id": "TOR-ESM1-CCTV-12",
+                "pos": "Technician"
+              }
+            ]
+          },
+          {
+            "name": "OCC",
+            "cards": [
+              {
+                "id": "ESM1-OCC-HEAD",
+                "pos": "Sr.Engineer"
+              },
+              {
+                "id": "ESM1-018",
+                "pos": "Officer"
+              },
+              {
+                "id": "ESM1-019",
+                "pos": "Officer"
+              },
+              {
+                "id": "ESM1-020",
+                "pos": "Officer"
+              },
+              {
+                "id": "ESM1-021",
+                "pos": "Officer"
+              },
+              {
+                "id": "ESM1-022",
+                "pos": "Officer"
+              },
+              {
+                "id": "ESM1-023",
+                "pos": "Officer"
+              },
+              {
+                "id": "ESM1-024",
+                "pos": "Officer"
+              },
+              {
+                "id": "ESM1-025",
+                "pos": "Officer"
+              },
+              {
+                "id": "ESM1-026",
+                "pos": "Officer"
+              },
+              {
+                "id": "ESM1-027",
+                "pos": "Officer"
+              },
+              {
+                "id": "ESM1-028",
+                "pos": "Officer"
+              },
+              {
+                "id": "ESM1-029",
+                "pos": "Officer"
+              },
+              {
+                "id": "ESM1-030",
+                "pos": "Officer"
+              },
+              {
+                "id": "ESM1-031",
+                "pos": "Officer"
+              },
+              {
+                "id": "ESM1-032",
+                "pos": "Officer"
+              },
+              {
+                "id": "ESM1-033",
+                "pos": "Officer"
+              }
+            ]
+          },
+          {
+            "name": "Support",
+            "cards": [
+              {
+                "id": "ESM1-034",
+                "pos": "Officer"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "code": "ESM2",
+      "headcount": 71,
+      "needPlan": {
+        "Manager": 1,
+        "Sr.Engineer": 1,
+        "Assistant Manager": 3,
+        "Engineer": 8,
+        "Sr.Technician": 19,
+        "Technician": 36,
+        "Safety Officer": 1,
+        "Officer": 2
+      },
+      "slots": [
+        {
+          "id": "ESM2-001",
+          "position": "Manager",
+          "unit": ""
+        },
+        {
+          "id": "ESM2-070",
+          "position": "Sr.Engineer",
+          "unit": ""
+        },
+        {
+          "id": "ESM2-002",
+          "position": "Assistant Manager",
+          "unit": ""
+        },
+        {
+          "id": "ESM2-003",
+          "position": "Engineer",
+          "unit": "/ค่าสาธารณูปโภค"
+        },
+        {
+          "id": "ESM2-004",
+          "position": "Sr.Technician",
+          "unit": "/ค่าสาธารณูปโภค/ทีม 1"
+        },
+        {
+          "id": "ESM2-005",
+          "position": "Sr.Technician",
+          "unit": "/ค่าสาธารณูปโภค/ทีม 1"
+        },
+        {
+          "id": "ESM2-006",
+          "position": "Sr.Technician",
+          "unit": "/ค่าสาธารณูปโภค/ทีม 1"
+        },
+        {
+          "id": "ESM2-007",
+          "position": "Technician",
+          "unit": "/ค่าสาธารณูปโภค/ทีม 1"
+        },
+        {
+          "id": "ESM2-008",
+          "position": "Sr.Technician",
+          "unit": "/ค่าสาธารณูปโภค/ทีม 2"
+        },
+        {
+          "id": "ESM2-009",
+          "position": "Technician",
+          "unit": "/ค่าสาธารณูปโภค/ทีม 2"
+        },
+        {
+          "id": "ESM2-010",
+          "position": "Technician",
+          "unit": "/ค่าสาธารณูปโภค/ทีม 2"
+        },
+        {
+          "id": "ESM2-011",
+          "position": "Engineer",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ"
+        },
+        {
+          "id": "ESM2-012",
+          "position": "Engineer",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ"
+        },
+        {
+          "id": "ESM2-013",
+          "position": "Sr.Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะเช้า"
+        },
+        {
+          "id": "ESM2-014",
+          "position": "Sr.Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะเช้า"
+        },
+        {
+          "id": "ESM2-015",
+          "position": "Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะเช้า"
+        },
+        {
+          "id": "ESM2-016",
+          "position": "Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะเช้า"
+        },
+        {
+          "id": "ESM2-017",
+          "position": "Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะเช้า"
+        },
+        {
+          "id": "ESM2-018",
+          "position": "Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะเช้า"
+        },
+        {
+          "id": "ESM2-019",
+          "position": "Sr.Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะบ่าย"
+        },
+        {
+          "id": "ESM2-020",
+          "position": "Sr.Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะบ่าย"
+        },
+        {
+          "id": "ESM2-021",
+          "position": "Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะบ่าย"
+        },
+        {
+          "id": "ESM2-022",
+          "position": "Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะบ่าย"
+        },
+        {
+          "id": "ESM2-023",
+          "position": "Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะบ่าย"
+        },
+        {
+          "id": "ESM2-024",
+          "position": "Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะบ่าย"
+        },
+        {
+          "id": "ESM2-025",
+          "position": "Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะบ่าย"
+        },
+        {
+          "id": "ESM2-026",
+          "position": "Sr.Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะดึก"
+        },
+        {
+          "id": "ESM2-027",
+          "position": "Sr.Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะดึก"
+        },
+        {
+          "id": "ESM2-028",
+          "position": "Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะดึก"
+        },
+        {
+          "id": "ESM2-029",
+          "position": "Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะดึก"
+        },
+        {
+          "id": "ESM2-030",
+          "position": "Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะดึก"
+        },
+        {
+          "id": "ESM2-031",
+          "position": "Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะดึก"
+        },
+        {
+          "id": "ESM2-032",
+          "position": "Technician",
+          "unit": "/อาคารทิศใต้ · อาคารทิศเหนือ/กะดึก"
+        },
+        {
+          "id": "ESM2-033",
+          "position": "Assistant Manager",
+          "unit": ""
+        },
+        {
+          "id": "ESM2-034",
+          "position": "Engineer",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน"
+        },
+        {
+          "id": "ESM2-047",
+          "position": "Engineer",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน"
+        },
+        {
+          "id": "ESM2-069",
+          "position": "Engineer",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน"
+        },
+        {
+          "id": "ESM2-035",
+          "position": "Sr.Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 1"
+        },
+        {
+          "id": "ESM2-036",
+          "position": "Sr.Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 1"
+        },
+        {
+          "id": "ESM2-037",
+          "position": "Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 1"
+        },
+        {
+          "id": "ESM2-038",
+          "position": "Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 1"
+        },
+        {
+          "id": "ESM2-039",
+          "position": "Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 1"
+        },
+        {
+          "id": "ESM2-041",
+          "position": "Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 2"
+        },
+        {
+          "id": "ESM2-040",
+          "position": "Sr.Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 2"
+        },
+        {
+          "id": "ESM2-042",
+          "position": "Sr.Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 2"
+        },
+        {
+          "id": "ESM2-043",
+          "position": "Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 2"
+        },
+        {
+          "id": "ESM2-044",
+          "position": "Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 2"
+        },
+        {
+          "id": "ESM2-045",
+          "position": "Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 2"
+        },
+        {
+          "id": "ESM2-046",
+          "position": "Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 2"
+        },
+        {
+          "id": "ESM2-048",
+          "position": "Sr.Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 3"
+        },
+        {
+          "id": "ESM2-049",
+          "position": "Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 3"
+        },
+        {
+          "id": "ESM2-050",
+          "position": "Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 3"
+        },
+        {
+          "id": "ESM2-051",
+          "position": "Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 3"
+        },
+        {
+          "id": "ESM2-068",
+          "position": "Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 3"
+        },
+        {
+          "id": "ESM2-071",
+          "position": "Technician",
+          "unit": "/งานบำรุงรักษาเชิงป้องกัน/ทีม 3"
+        },
+        {
+          "id": "ESM2-052",
+          "position": "Assistant Manager",
+          "unit": ""
+        },
+        {
+          "id": "ESM2-053",
+          "position": "Engineer",
+          "unit": "/งานซ่อมแซมและแก้ไข"
+        },
+        {
+          "id": "ESM2-059",
+          "position": "Engineer",
+          "unit": "/งานซ่อมแซมและแก้ไข"
+        },
+        {
+          "id": "ESM2-054",
+          "position": "Sr.Technician",
+          "unit": "/งานซ่อมแซมและแก้ไข/ทีม 1"
+        },
+        {
+          "id": "ESM2-055",
+          "position": "Sr.Technician",
+          "unit": "/งานซ่อมแซมและแก้ไข/ทีม 1"
+        },
+        {
+          "id": "ESM2-056",
+          "position": "Technician",
+          "unit": "/งานซ่อมแซมและแก้ไข/ทีม 1"
+        },
+        {
+          "id": "ESM2-057",
+          "position": "Technician",
+          "unit": "/งานซ่อมแซมและแก้ไข/ทีม 1"
+        },
+        {
+          "id": "ESM2-058",
+          "position": "Technician",
+          "unit": "/งานซ่อมแซมและแก้ไข/ทีม 1"
+        },
+        {
+          "id": "ESM2-060",
+          "position": "Sr.Technician",
+          "unit": "/งานซ่อมแซมและแก้ไข/ทีม 2"
+        },
+        {
+          "id": "ESM2-061",
+          "position": "Sr.Technician",
+          "unit": "/งานซ่อมแซมและแก้ไข/ทีม 2"
+        },
+        {
+          "id": "ESM2-062",
+          "position": "Technician",
+          "unit": "/งานซ่อมแซมและแก้ไข/ทีม 2"
+        },
+        {
+          "id": "ESM2-063",
+          "position": "Technician",
+          "unit": "/งานซ่อมแซมและแก้ไข/ทีม 2"
+        },
+        {
+          "id": "ESM2-064",
+          "position": "Technician",
+          "unit": "/งานซ่อมแซมและแก้ไข/ทีม 2"
+        },
+        {
+          "id": "ESM2-065",
+          "position": "Safety Officer",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM2-066",
+          "position": "Officer",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM2-067",
+          "position": "Officer",
+          "unit": "/Support"
+        }
+      ],
+      "tor": {
+        "total": 67,
+        "cards": [
+          {
+            "id": "TOR-ESM2-001",
+            "pos": "Manager"
+          },
+          {
+            "id": "TOR-ESM2-002",
+            "pos": "Assistant Manager"
+          },
+          {
+            "id": "TOR-ESM2-003",
+            "pos": "Assistant Manager"
+          },
+          {
+            "id": "TOR-ESM2-004",
+            "pos": "Assistant Manager"
+          },
+          {
+            "id": "TOR-ESM2-005",
+            "pos": "ผู้ตรวจสอบงานวิศวกรรม"
+          },
+          {
+            "id": "TOR-ESM2-006",
+            "pos": "Engineer"
+          },
+          {
+            "id": "TOR-ESM2-007",
+            "pos": "Engineer"
+          },
+          {
+            "id": "TOR-ESM2-008",
+            "pos": "Engineer"
+          },
+          {
+            "id": "TOR-ESM2-009",
+            "pos": "Engineer"
+          },
+          {
+            "id": "TOR-ESM2-010",
+            "pos": "Engineer"
+          },
+          {
+            "id": "TOR-ESM2-011",
+            "pos": "Engineer"
+          },
+          {
+            "id": "TOR-ESM2-012",
+            "pos": "Engineer"
+          },
+          {
+            "id": "TOR-ESM2-013",
+            "pos": "Engineer"
+          },
+          {
+            "id": "TOR-ESM2-014",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-015",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-016",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-017",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-018",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-019",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-020",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-021",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-022",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-023",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-024",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-025",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-026",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-027",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-028",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-029",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-030",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-031",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM2-032",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-033",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-034",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-035",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-036",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-037",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-038",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-039",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-040",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-041",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-042",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-043",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-044",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-045",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-046",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-047",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-048",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-049",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-050",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-051",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-052",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-053",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-054",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-055",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-056",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-057",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-058",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-059",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-060",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-061",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-062",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-063",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-064",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM2-065",
+            "pos": "Safety Officer"
+          },
+          {
+            "id": "TOR-ESM2-066",
+            "pos": "Officer"
+          },
+          {
+            "id": "TOR-ESM2-067",
+            "pos": "Officer"
+          }
+        ],
+        "source": "ตาราง TOR ESM2 ที่ผู้ใช้ระบุ"
+      }
+    },
+    {
+      "code": "ESM3",
+      "headcount": 57,
+      "needPlan": null,
+      "slots": [
+        {
+          "id": "ESM3-001",
+          "position": "Manager",
+          "unit": ""
+        },
+        {
+          "id": "ESM3-043",
+          "position": "Sr.Engineer",
+          "unit": ""
+        },
+        {
+          "id": "ESM3-002",
+          "position": "Engineering Specialist",
+          "unit": ""
+        },
+        {
+          "id": "ESM3-003",
+          "position": "Sr.Engineer",
+          "unit": ""
+        },
+        {
+          "id": "ESM3-023",
+          "position": "Sr.Engineer",
+          "unit": ""
+        },
+        {
+          "id": "ESM3-038",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN"
+        },
+        {
+          "id": "ESM3-004",
+          "position": "Sr.Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 1"
+        },
+        {
+          "id": "ESM3-005",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 1"
+        },
+        {
+          "id": "ESM3-006",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 1"
+        },
+        {
+          "id": "ESM3-007",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 1"
+        },
+        {
+          "id": "ESM3-014",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 1"
+        },
+        {
+          "id": "ESM3-049",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 1"
+        },
+        {
+          "id": "ESM3-011",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 2"
+        },
+        {
+          "id": "ESM3-013",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 2"
+        },
+        {
+          "id": "ESM3-012",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 2"
+        },
+        {
+          "id": "ESM3-008",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 2"
+        },
+        {
+          "id": "ESM3-022",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 2"
+        },
+        {
+          "id": "ESM3-016",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 2"
+        },
+        {
+          "id": "ESM3-017",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 3"
+        },
+        {
+          "id": "ESM3-018",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 3"
+        },
+        {
+          "id": "ESM3-019",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 3"
+        },
+        {
+          "id": "ESM3-020",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 3"
+        },
+        {
+          "id": "ESM3-021",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 3"
+        },
+        {
+          "id": "ESM3-036",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGN/ทีม 3"
+        },
+        {
+          "id": "ESM5-017",
+          "position": "Technician",
+          "unit": "/IBL (ECS) Depot"
+        },
+        {
+          "id": "ESM3-044",
+          "position": "Sr.Technician",
+          "unit": "/IBL (ECS) Depot/ทีม 1"
+        },
+        {
+          "id": "ESM3-046",
+          "position": "Technician",
+          "unit": "/IBL (ECS) Depot/ทีม 1"
+        },
+        {
+          "id": "ESM3-047",
+          "position": "Technician",
+          "unit": "/IBL (ECS) Depot/ทีม 1"
+        },
+        {
+          "id": "ESM3-048",
+          "position": "Technician",
+          "unit": "/IBL (ECS) Depot/ทีม 1"
+        },
+        {
+          "id": "ESM3-042",
+          "position": "Technician",
+          "unit": "/IBL (ECS) Depot/ทีม 1"
+        },
+        {
+          "id": "ESM3-045",
+          "position": "Technician",
+          "unit": "/IBL (ECS) Depot/ทีม 2"
+        },
+        {
+          "id": "ESM3-050",
+          "position": "Technician",
+          "unit": "/IBL (ECS) Depot/ทีม 2"
+        },
+        {
+          "id": "ESM3-052",
+          "position": "Technician",
+          "unit": "/IBL (ECS) Depot/ทีม 2"
+        },
+        {
+          "id": "ESM3-051",
+          "position": "Technician",
+          "unit": "/IBL (ECS) Depot/ทีม 2"
+        },
+        {
+          "id": "ESM3-010",
+          "position": "Technician",
+          "unit": "/IBL (ECS) Depot/ทีม 3"
+        },
+        {
+          "id": "ESM3-054",
+          "position": "Technician",
+          "unit": "/IBL (ECS) Depot/ทีม 3"
+        },
+        {
+          "id": "ESM3-055",
+          "position": "Technician",
+          "unit": "/IBL (ECS) Depot/ทีม 3"
+        },
+        {
+          "id": "ESM3-053",
+          "position": "Technician",
+          "unit": "/IBL (ECS) Depot/ทีม 3"
+        },
+        {
+          "id": "ESM3-024",
+          "position": "Engineer",
+          "unit": "/IBL (ECS) UGS"
+        },
+        {
+          "id": "ESM3-025",
+          "position": "Sr.Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 1"
+        },
+        {
+          "id": "ESM3-026",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 1"
+        },
+        {
+          "id": "ESM3-027",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 1"
+        },
+        {
+          "id": "ESM3-028",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 1"
+        },
+        {
+          "id": "ESM3-029",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 1"
+        },
+        {
+          "id": "ESM3-057",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 1"
+        },
+        {
+          "id": "ESM3-031",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 2"
+        },
+        {
+          "id": "ESM3-033",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 2"
+        },
+        {
+          "id": "ESM3-035",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 2"
+        },
+        {
+          "id": "ESM3-034",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 2"
+        },
+        {
+          "id": "ESM3-032",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 2"
+        },
+        {
+          "id": "ESM3-015",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 2"
+        },
+        {
+          "id": "ESM3-037",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 3"
+        },
+        {
+          "id": "ESM3-039",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 3"
+        },
+        {
+          "id": "ESM3-041",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 3"
+        },
+        {
+          "id": "ESM3-040",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 3"
+        },
+        {
+          "id": "ESM3-056",
+          "position": "Technician",
+          "unit": "/IBL (ECS) UGS/ทีม 3"
+        },
+        {
+          "id": "ESM3-058",
+          "position": "Officer",
+          "unit": "/Support"
+        }
+      ],
+      "tor": {
+        "total": 57,
+        "cards": [
+          {
+            "id": "ESM3-001",
+            "pos": "Manager"
+          },
+          {
+            "id": "ESM3-002",
+            "pos": "Engineering Specialist"
+          },
+          {
+            "id": "ESM3-003",
+            "pos": "Sr.Engineer"
+          },
+          {
+            "id": "ESM3-023",
+            "pos": "Sr.Engineer"
+          },
+          {
+            "id": "ESM3-024",
+            "pos": "Engineer"
+          },
+          {
+            "id": "ESM3-043",
+            "pos": "Sr.Engineer"
+          },
+          {
+            "id": "ESM3-058",
+            "pos": "Officer"
+          },
+          {
+            "id": "TOR-ESM3-SRTECH-001",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM3-SRTECH-002",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM3-SRTECH-003",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-001",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-002",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-003",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-004",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-005",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-006",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-007",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-008",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-009",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-010",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-011",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-012",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-013",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-014",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-015",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-016",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-017",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-018",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-019",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-020",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-021",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-022",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-023",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-024",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-025",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-026",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-027",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-028",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-029",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-030",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-031",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-032",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-033",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-034",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-035",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-036",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-037",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-038",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-039",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-040",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-041",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-042",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-043",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-044",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-045",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-046",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM3-TECH-047",
+            "pos": "Technician"
+          }
+        ]
+      }
+    },
+    {
+      "code": "ESM4",
+      "headcount": 73,
+      "needPlan": null,
+      "slots": [
+        {
+          "id": "ESM4-001",
+          "position": "Manager",
+          "unit": ""
+        },
+        {
+          "id": "ESM4-002",
+          "position": "Engineering Specialist",
+          "unit": "/FDA&FPSG"
+        },
+        {
+          "id": "ESM4-003",
+          "position": "Sr.Engineer",
+          "unit": "/FDA&FPSG"
+        },
+        {
+          "id": "ESM4-004",
+          "position": "Sr.Engineer",
+          "unit": "/FDA&FPSG"
+        },
+        {
+          "id": "ESM4-005",
+          "position": "Engineer",
+          "unit": "/FDA&FPSG"
+        },
+        {
+          "id": "ESM4-006",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 1"
+        },
+        {
+          "id": "ESM4-007",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 1"
+        },
+        {
+          "id": "ESM4-008",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 1"
+        },
+        {
+          "id": "ESM4-009",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 1"
+        },
+        {
+          "id": "ESM4-010",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 1"
+        },
+        {
+          "id": "ESM4-011",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 1"
+        },
+        {
+          "id": "ESM4-012",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 1"
+        },
+        {
+          "id": "ESM4-013",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 1"
+        },
+        {
+          "id": "ESM3-009",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 1"
+        },
+        {
+          "id": "ESM4-014",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 2"
+        },
+        {
+          "id": "ESM4-015",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 2"
+        },
+        {
+          "id": "ESM4-016",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 2"
+        },
+        {
+          "id": "ESM4-017",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 2"
+        },
+        {
+          "id": "ESM4-018",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 2"
+        },
+        {
+          "id": "ESM4-019",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 2"
+        },
+        {
+          "id": "ESM4-020",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 2"
+        },
+        {
+          "id": "ESM4-021",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 2"
+        },
+        {
+          "id": "ESM4-035",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 2"
+        },
+        {
+          "id": "ESM4-022",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 3"
+        },
+        {
+          "id": "ESM4-023",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 3"
+        },
+        {
+          "id": "ESM4-024",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 3"
+        },
+        {
+          "id": "ESM4-025",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 3"
+        },
+        {
+          "id": "ESM4-026",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 3"
+        },
+        {
+          "id": "ESM4-027",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 3"
+        },
+        {
+          "id": "ESM4-028",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 3"
+        },
+        {
+          "id": "ESM4-029",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 3"
+        },
+        {
+          "id": "ESM4-038",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 3"
+        },
+        {
+          "id": "ESM4-041",
+          "position": "Technician",
+          "unit": "/FDA&FPSG"
+        },
+        {
+          "id": "ESM4-030",
+          "position": "Engineering Specialist",
+          "unit": "/TVS"
+        },
+        {
+          "id": "ESM4-031",
+          "position": "Sr.Engineer",
+          "unit": "/TVS"
+        },
+        {
+          "id": "ESM4-039",
+          "position": "Sr.Engineer",
+          "unit": "/TVS"
+        },
+        {
+          "id": "ESM4-032",
+          "position": "Engineer",
+          "unit": "/TVS"
+        },
+        {
+          "id": "ESM4-033",
+          "position": "Engineer",
+          "unit": "/TVS"
+        },
+        {
+          "id": "ESM4-037",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 1"
+        },
+        {
+          "id": "ESM4-034",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 1"
+        },
+        {
+          "id": "ESM4-036",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 1"
+        },
+        {
+          "id": "ESM4-040",
+          "position": "Sr.Technician",
+          "unit": "/TVS/ทีม 2"
+        },
+        {
+          "id": "ESM4-042",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 2"
+        },
+        {
+          "id": "ESM4-043",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 2"
+        },
+        {
+          "id": "ESM4-044",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 2"
+        },
+        {
+          "id": "ESM4-045",
+          "position": "Sr.Technician",
+          "unit": "/TVS/ทีม 3"
+        },
+        {
+          "id": "ESM4-046",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 3"
+        },
+        {
+          "id": "ESM4-047",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 3"
+        },
+        {
+          "id": "ESM4-048",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 3"
+        },
+        {
+          "id": "ESM4-049",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 3"
+        },
+        {
+          "id": "ESM4-050",
+          "position": "Sr.Technician",
+          "unit": "/TVS/ทีม 4"
+        },
+        {
+          "id": "ESM4-051",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 4"
+        },
+        {
+          "id": "ESM4-052",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 4"
+        },
+        {
+          "id": "ESM4-053",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 4"
+        },
+        {
+          "id": "ESM4-054",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 4"
+        },
+        {
+          "id": "ESM4-055",
+          "position": "Sr.Technician",
+          "unit": "/TVS/ทีม 5"
+        },
+        {
+          "id": "ESM4-056",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 5"
+        },
+        {
+          "id": "ESM4-057",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 5"
+        },
+        {
+          "id": "ESM4-058",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 5"
+        },
+        {
+          "id": "ESM4-059",
+          "position": "Technician",
+          "unit": "/TVS/ทีม 5"
+        },
+        {
+          "id": "ESM4-060",
+          "position": "Engineer",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM4-061",
+          "position": "Safety Officer",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM4-062",
+          "position": "Safety Officer",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM4-063",
+          "position": "Officer",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM4-064",
+          "position": "Officer",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM4-065",
+          "position": "Officer",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM4-066",
+          "position": "Officer",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM4-067",
+          "position": "Sr.Clerk",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM4-068",
+          "position": "Technician",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM4-069",
+          "position": "Technician",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM4-070",
+          "position": "Technician",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM4-071",
+          "position": "Technician",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM4-072",
+          "position": "Technician",
+          "unit": "/Support"
+        }
+      ],
+      "tor": {
+        "total": 73,
+        "cards": [
+          {
+            "id": "TOR-ESM4-PE-001",
+            "pos": "Manager"
+          },
+          {
+            "id": "TOR-ESM4-PE-002",
+            "pos": "Engineering Specialist"
+          },
+          {
+            "id": "TOR-ESM4-PE-003",
+            "pos": "Engineering Specialist"
+          },
+          {
+            "id": "TOR-ESM4-PE-004",
+            "pos": "Sr.Engineer"
+          },
+          {
+            "id": "TOR-ESM4-PE-005",
+            "pos": "Sr.Engineer"
+          },
+          {
+            "id": "TOR-ESM4-PE-006",
+            "pos": "Sr.Engineer"
+          },
+          {
+            "id": "TOR-ESM4-PE-007",
+            "pos": "Sr.Engineer"
+          },
+          {
+            "id": "TOR-ESM4-PE-008",
+            "pos": "Engineer"
+          },
+          {
+            "id": "TOR-ESM4-PE-009",
+            "pos": "Engineer"
+          },
+          {
+            "id": "TOR-ESM4-PE-010",
+            "pos": "Engineer"
+          },
+          {
+            "id": "TOR-ESM4-PE-011",
+            "pos": "Engineer"
+          },
+          {
+            "id": "TOR-ESM4-PE-012",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-013",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-014",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-015",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-016",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-017",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-018",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-019",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-020",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-021",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-022",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-023",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-024",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-025",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-026",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-027",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-028",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-029",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-030",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-031",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-032",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-033",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-034",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-035",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-036",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-037",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-038",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-039",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-040",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-041",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-042",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-043",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-044",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-045",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-046",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-047",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-048",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-049",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-050",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-051",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-052",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-053",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-054",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-055",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-056",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-057",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-058",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-059",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-060",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-061",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-062",
+            "pos": "Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-063",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-064",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-065",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-066",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "TOR-ESM4-PE-067",
+            "pos": "Safety Officer"
+          },
+          {
+            "id": "TOR-ESM4-PE-068",
+            "pos": "Safety Officer"
+          },
+          {
+            "id": "TOR-ESM4-PE-069",
+            "pos": "Officer"
+          },
+          {
+            "id": "TOR-ESM4-PE-070",
+            "pos": "Officer"
+          },
+          {
+            "id": "TOR-ESM4-PE-071",
+            "pos": "Officer"
+          },
+          {
+            "id": "TOR-ESM4-PE-072",
+            "pos": "Officer"
+          },
+          {
+            "id": "TOR-ESM4-PE-073",
+            "pos": "Sr.Clerk"
+          }
+        ],
+        "source": "ปรับ TOR ให้ตรง PE ตามคำสั่งผู้ใช้ 2026-11-11"
+      }
+    },
+    {
+      "code": "ESM5",
+      "headcount": 87,
+      "needPlan": {
+        "Manager": 1,
+        "Engineering Specialist": 2,
+        "Sr.Engineer": 5,
+        "Engineer": 8,
+        "Sr.Technician": 8,
+        "Technician": 60,
+        "Officer": 2,
+        "Safety Officer": 1
+      },
+      "slots": [
+        {
+          "id": "ESM5-001",
+          "position": "Manager",
+          "unit": ""
+        },
+        {
+          "id": "ESM5-002",
+          "position": "Engineering Specialist",
+          "unit": "/BLE (ECS)"
+        },
+        {
+          "id": "ESM5-003",
+          "position": "Sr.Engineer",
+          "unit": "/BLE (ECS)"
+        },
+        {
+          "id": "ESM5-004",
+          "position": "Sr.Engineer",
+          "unit": "/BLE (ECS)"
+        },
+        {
+          "id": "ESM5-005",
+          "position": "Sr.Technician",
+          "unit": "/BLE (ECS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-006",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-007",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-008",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-009",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-010",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-011",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-012",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-013",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-014",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-015",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-083",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-016",
+          "position": "Engineer",
+          "unit": "/BLE (ECS)/ทีม 2"
+        },
+        {
+          "id": "ESM5-018",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 2"
+        },
+        {
+          "id": "ESM5-019",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 2"
+        },
+        {
+          "id": "ESM5-020",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 2"
+        },
+        {
+          "id": "ESM5-021",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 2"
+        },
+        {
+          "id": "ESM5-022",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 2"
+        },
+        {
+          "id": "ESM5-023",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 2"
+        },
+        {
+          "id": "ESM5-080",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 2"
+        },
+        {
+          "id": "ESM5-084",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 2"
+        },
+        {
+          "id": "ESM5-085",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 2"
+        },
+        {
+          "id": "ESM5-024",
+          "position": "Sr.Technician",
+          "unit": "/BLE (ECS)/ทีม 3"
+        },
+        {
+          "id": "ESM5-025",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 3"
+        },
+        {
+          "id": "ESM5-026",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 3"
+        },
+        {
+          "id": "ESM5-027",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 3"
+        },
+        {
+          "id": "ESM5-028",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 3"
+        },
+        {
+          "id": "ESM5-029",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 3"
+        },
+        {
+          "id": "ESM5-030",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 3"
+        },
+        {
+          "id": "ESM5-031",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 3"
+        },
+        {
+          "id": "ESM5-032",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 3"
+        },
+        {
+          "id": "ESM5-033",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 3"
+        },
+        {
+          "id": "ESM5-086",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 3"
+        },
+        {
+          "id": "ESM5-034",
+          "position": "Engineer",
+          "unit": "/BLE (ECS)/ทีม 4"
+        },
+        {
+          "id": "ESM5-035",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 4"
+        },
+        {
+          "id": "ESM5-036",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 4"
+        },
+        {
+          "id": "ESM5-037",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 4"
+        },
+        {
+          "id": "ESM5-038",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 4"
+        },
+        {
+          "id": "ESM5-039",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 4"
+        },
+        {
+          "id": "ESM5-081",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 4"
+        },
+        {
+          "id": "ESM5-087",
+          "position": "Technician",
+          "unit": "/BLE (ECS)/ทีม 4"
+        },
+        {
+          "id": "ESM3-030",
+          "position": "Technician",
+          "unit": "/BLE (ECS)"
+        },
+        {
+          "id": "ESM5-040",
+          "position": "Engineering Specialist",
+          "unit": "/BLE (FDA)"
+        },
+        {
+          "id": "ESM5-041",
+          "position": "Sr.Engineer",
+          "unit": "/BLE (FDA)"
+        },
+        {
+          "id": "ESM5-042",
+          "position": "Sr.Engineer",
+          "unit": "/BLE (FDA)"
+        },
+        {
+          "id": "ESM5-043",
+          "position": "Sr.Technician",
+          "unit": "/BLE (FDA)/ทีม 1"
+        },
+        {
+          "id": "ESM5-044",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 1"
+        },
+        {
+          "id": "ESM5-045",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 1"
+        },
+        {
+          "id": "ESM5-046",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 1"
+        },
+        {
+          "id": "ESM5-047",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 1"
+        },
+        {
+          "id": "ESM5-048",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 1"
+        },
+        {
+          "id": "ESM5-049",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 1"
+        },
+        {
+          "id": "ESM5-050",
+          "position": "Engineer",
+          "unit": "/BLE (FDA)/ทีม 2"
+        },
+        {
+          "id": "ESM5-051",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 2"
+        },
+        {
+          "id": "ESM5-052",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 2"
+        },
+        {
+          "id": "ESM5-053",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 2"
+        },
+        {
+          "id": "ESM5-054",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 2"
+        },
+        {
+          "id": "ESM5-055",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 2"
+        },
+        {
+          "id": "ESM5-056",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 2"
+        },
+        {
+          "id": "ESM5-057",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 2"
+        },
+        {
+          "id": "ESM5-058",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 2"
+        },
+        {
+          "id": "ESM5-059",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 2"
+        },
+        {
+          "id": "ESM5-060",
+          "position": "Sr.Technician",
+          "unit": "/BLE (FDA)/ทีม 3"
+        },
+        {
+          "id": "ESM5-061",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 3"
+        },
+        {
+          "id": "ESM5-062",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 3"
+        },
+        {
+          "id": "ESM5-063",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 3"
+        },
+        {
+          "id": "ESM5-064",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 3"
+        },
+        {
+          "id": "ESM5-065",
+          "position": "Technician",
+          "unit": "/BLE (FDA)/ทีม 3"
+        },
+        {
+          "id": "ESM5-066",
+          "position": "Sr.Engineer",
+          "unit": "/BLE (TVS)"
+        },
+        {
+          "id": "ESM5-067",
+          "position": "Sr.Engineer",
+          "unit": "/BLE (TVS)"
+        },
+        {
+          "id": "ESM5-068",
+          "position": "Engineer",
+          "unit": "/BLE (TVS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-069",
+          "position": "Technician",
+          "unit": "/BLE (TVS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-070",
+          "position": "Technician",
+          "unit": "/BLE (TVS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-071",
+          "position": "Technician",
+          "unit": "/BLE (TVS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-072",
+          "position": "Technician",
+          "unit": "/BLE (TVS)/ทีม 1"
+        },
+        {
+          "id": "ESM5-073",
+          "position": "Sr.Technician",
+          "unit": "/BLE (TVS)/ทีม 2"
+        },
+        {
+          "id": "ESM5-074",
+          "position": "Technician",
+          "unit": "/BLE (TVS)/ทีม 2"
+        },
+        {
+          "id": "ESM5-075",
+          "position": "Technician",
+          "unit": "/BLE (TVS)/ทีม 2"
+        },
+        {
+          "id": "ESM5-076",
+          "position": "Technician",
+          "unit": "/BLE (TVS)/ทีม 2"
+        },
+        {
+          "id": "ESM5-077",
+          "position": "Safety Officer",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM5-078",
+          "position": "Officer",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM5-079",
+          "position": "Officer",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM5-082",
+          "position": "Technician",
+          "unit": "/Support"
+        }
+      ],
+      "tor": {
+        "total": 90,
+        "cards": [
+          {
+            "id": "TOR-ESM5-001",
+            "pos": "Manager",
+            "unit": "Manage"
+          },
+          {
+            "id": "TOR-ESM5-002",
+            "pos": "Engineering Specialist",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-003",
+            "pos": "Engineering Specialist",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-004",
+            "pos": "Sr.Engineer",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-005",
+            "pos": "Sr.Engineer",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-006",
+            "pos": "Sr.Engineer",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-007",
+            "pos": "Sr.Engineer",
+            "unit": "FPSg"
+          },
+          {
+            "id": "TOR-ESM5-008",
+            "pos": "Sr.Engineer",
+            "unit": "TVS"
+          },
+          {
+            "id": "TOR-ESM5-009",
+            "pos": "Engineer",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-010",
+            "pos": "Engineer",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-011",
+            "pos": "Engineer",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-012",
+            "pos": "Engineer",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-013",
+            "pos": "Engineer",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-014",
+            "pos": "Engineer",
+            "unit": "FPSg"
+          },
+          {
+            "id": "TOR-ESM5-015",
+            "pos": "Engineer",
+            "unit": "TVS"
+          },
+          {
+            "id": "TOR-ESM5-016",
+            "pos": "Engineer",
+            "unit": "TVS"
+          },
+          {
+            "id": "TOR-ESM5-017",
+            "pos": "Sr.Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-018",
+            "pos": "Sr.Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-019",
+            "pos": "Sr.Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-020",
+            "pos": "Sr.Technician",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-021",
+            "pos": "Sr.Technician",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-022",
+            "pos": "Sr.Technician",
+            "unit": "FPSg"
+          },
+          {
+            "id": "TOR-ESM5-023",
+            "pos": "Sr.Technician",
+            "unit": "TVS"
+          },
+          {
+            "id": "TOR-ESM5-024",
+            "pos": "Sr.Technician",
+            "unit": "TVS"
+          },
+          {
+            "id": "TOR-ESM5-025",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-026",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-027",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-028",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-029",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-030",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-031",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-032",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-033",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-034",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-035",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-036",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-037",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-038",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-039",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-040",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-041",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-042",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-043",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-044",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-045",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-046",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-047",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-048",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-049",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-050",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-051",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-052",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-053",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-054",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-055",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-056",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-057",
+            "pos": "Technician",
+            "unit": "ECS"
+          },
+          {
+            "id": "TOR-ESM5-058",
+            "pos": "Technician",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-059",
+            "pos": "Technician",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-060",
+            "pos": "Technician",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-061",
+            "pos": "Technician",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-062",
+            "pos": "Technician",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-063",
+            "pos": "Technician",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-064",
+            "pos": "Technician",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-065",
+            "pos": "Technician",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-066",
+            "pos": "Technician",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-067",
+            "pos": "Technician",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-068",
+            "pos": "Technician",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-069",
+            "pos": "Technician",
+            "unit": "FDA"
+          },
+          {
+            "id": "TOR-ESM5-070",
+            "pos": "Technician",
+            "unit": "FPSg"
+          },
+          {
+            "id": "TOR-ESM5-071",
+            "pos": "Technician",
+            "unit": "FPSg"
+          },
+          {
+            "id": "TOR-ESM5-072",
+            "pos": "Technician",
+            "unit": "FPSg"
+          },
+          {
+            "id": "TOR-ESM5-073",
+            "pos": "Technician",
+            "unit": "FPSg"
+          },
+          {
+            "id": "TOR-ESM5-074",
+            "pos": "Technician",
+            "unit": "FPSg"
+          },
+          {
+            "id": "TOR-ESM5-075",
+            "pos": "Technician",
+            "unit": "FPSg"
+          },
+          {
+            "id": "TOR-ESM5-076",
+            "pos": "Technician",
+            "unit": "FPSg"
+          },
+          {
+            "id": "TOR-ESM5-077",
+            "pos": "Technician",
+            "unit": "FPSg"
+          },
+          {
+            "id": "TOR-ESM5-078",
+            "pos": "Technician",
+            "unit": "TVS"
+          },
+          {
+            "id": "TOR-ESM5-079",
+            "pos": "Technician",
+            "unit": "TVS"
+          },
+          {
+            "id": "TOR-ESM5-080",
+            "pos": "Technician",
+            "unit": "TVS"
+          },
+          {
+            "id": "TOR-ESM5-081",
+            "pos": "Technician",
+            "unit": "TVS"
+          },
+          {
+            "id": "TOR-ESM5-082",
+            "pos": "Technician",
+            "unit": "TVS"
+          },
+          {
+            "id": "TOR-ESM5-083",
+            "pos": "Technician",
+            "unit": "TVS"
+          },
+          {
+            "id": "TOR-ESM5-084",
+            "pos": "Technician",
+            "unit": "TVS"
+          },
+          {
+            "id": "TOR-ESM5-085",
+            "pos": "Officer",
+            "unit": "Admin"
+          },
+          {
+            "id": "TOR-ESM5-086",
+            "pos": "Officer",
+            "unit": "Mat"
+          },
+          {
+            "id": "TOR-ESM5-087",
+            "pos": "Safety Officer",
+            "unit": "Safety"
+          },
+          {
+            "id": "TOR-ESM5-TECH-ADD-001",
+            "pos": "Technician",
+            "unit": "ยังไม่ระบุส่วนงาน"
+          },
+          {
+            "id": "TOR-ESM5-TECH-ADD-002",
+            "pos": "Technician",
+            "unit": "ยังไม่ระบุส่วนงาน"
+          },
+          {
+            "id": "TOR-ESM5-TECH-ADD-003",
+            "pos": "Technician",
+            "unit": "ยังไม่ระบุส่วนงาน"
+          }
+        ],
+        "source": "Plan on TOR · ภาพที่ผู้ใช้ให้ 5 พฤศจิกายน 2569"
+      }
+    },
+    {
+      "code": "ESM6",
+      "headcount": 23,
+      "needPlan": null,
+      "slots": [
+        {
+          "id": "ESM6-001",
+          "position": "Manager",
+          "unit": ""
+        },
+        {
+          "id": "ESM6-013",
+          "position": "Project Coordinator",
+          "unit": ""
+        },
+        {
+          "id": "ESM6-002",
+          "position": "Technician",
+          "unit": "/OR13, VS02, IVS08"
+        },
+        {
+          "id": "ESM6-004",
+          "position": "Engineer",
+          "unit": "/OR14, VS03, IVS09, EEEN"
+        },
+        {
+          "id": "ESM6-005",
+          "position": "Technician",
+          "unit": "/OR15, IVS10, IVS11"
+        },
+        {
+          "id": "ESM6-007",
+          "position": "Engineer",
+          "unit": "/OR16, IVS12"
+        },
+        {
+          "id": "ESM6-008",
+          "position": "Technician",
+          "unit": "/OR17, IVS13"
+        },
+        {
+          "id": "ESM6-010",
+          "position": "Engineer",
+          "unit": "/IVS14–IVS17, P&R, C&C, BSS2"
+        },
+        {
+          "id": "ESM6-012",
+          "position": "Engineer",
+          "unit": "/Trackside, Depot"
+        },
+        {
+          "id": "ESM6-016",
+          "position": "Technician",
+          "unit": "/ทีมช่าง"
+        },
+        {
+          "id": "ESM6-017",
+          "position": "Technician",
+          "unit": "/ทีมช่าง"
+        },
+        {
+          "id": "ESM6-018",
+          "position": "Technician",
+          "unit": "/ทีมช่าง"
+        },
+        {
+          "id": "ESM6-019",
+          "position": "Technician",
+          "unit": "/ทีมช่าง"
+        },
+        {
+          "id": "ESM6-020",
+          "position": "Technician",
+          "unit": "/ทีมช่าง"
+        },
+        {
+          "id": "ESM6-021",
+          "position": "Technician",
+          "unit": "/ทีมช่าง"
+        },
+        {
+          "id": "ESM6-022",
+          "position": "Technician",
+          "unit": "/ทีมช่าง"
+        },
+        {
+          "id": "ESM6-023",
+          "position": "Technician",
+          "unit": "/ทีมช่าง"
+        },
+        {
+          "id": "ESM6-024",
+          "position": "Technician",
+          "unit": "/ทีมช่าง"
+        },
+        {
+          "id": "ESM6-015",
+          "position": "Safety Officer",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM6-025",
+          "position": "Safety Officer",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM6-026",
+          "position": "Officer",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM6-027",
+          "position": "Materials Control",
+          "unit": "/Support"
+        },
+        {
+          "id": "ESM6-028",
+          "position": "Technical Support & Drawing",
+          "unit": "/Support"
+        }
+      ],
+      "tor": {
+        "total": 26,
+        "cards": [
+          {
+            "id": "ESM6-001",
+            "pos": "Manager"
+          },
+          {
+            "id": "ESM6-013",
+            "pos": "Project Coordinator"
+          },
+          {
+            "id": "ESM6-002",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM6-004",
+            "pos": "Engineer"
+          },
+          {
+            "id": "ESM6-005",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM6-007",
+            "pos": "Engineer"
+          },
+          {
+            "id": "ESM6-008",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM6-010",
+            "pos": "Engineer"
+          },
+          {
+            "id": "ESM6-012",
+            "pos": "Engineer"
+          },
+          {
+            "id": "ESM6-016",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM6-017",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM6-018",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM6-019",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM6-020",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM6-021",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM6-022",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM6-023",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM6-024",
+            "pos": "Technician"
+          },
+          {
+            "id": "ESM6-015",
+            "pos": "Safety Officer"
+          },
+          {
+            "id": "ESM6-025",
+            "pos": "Safety Officer"
+          },
+          {
+            "id": "ESM6-026",
+            "pos": "Officer"
+          },
+          {
+            "id": "ESM6-027",
+            "pos": "Materials Control"
+          },
+          {
+            "id": "ESM6-028",
+            "pos": "Technical Support & Drawing"
+          },
+          {
+            "id": "TOR-ESM6-SAFETY-03",
+            "pos": "Safety Officer"
+          },
+          {
+            "id": "TOR-ESM6-SAFETY-04",
+            "pos": "Safety Officer"
+          },
+          {
+            "id": "TOR-ESM6-SAFETY-05",
+            "pos": "Safety Officer"
+          }
+        ]
+      }
+    },
+    {
+      "code": "ESM7",
+      "headcount": 4,
+      "needPlan": null,
+      "slots": [
+        {
+          "id": "ESM7-001",
+          "position": "Manager",
+          "unit": ""
+        },
+        {
+          "id": "ESM7-002",
+          "position": "Sr.Engineer",
+          "unit": ""
+        },
+        {
+          "id": "ESM7-003",
+          "position": "Sr.Engineer",
+          "unit": ""
+        },
+        {
+          "id": "ESM7-004",
+          "position": "Safety Officer",
+          "unit": "/Support"
+        }
+      ],
+      "tor": {
+        "total": 1,
+        "cards": [
+          {
+            "id": "ESM7-001",
+            "pos": "Manager"
+          }
+        ]
+      }
+    },
+    {
+      "code": "FM1",
+      "headcount": 15,
+      "needPlan": null,
+      "slots": [
+        {
+          "id": "FM1-001",
+          "position": "Manager",
+          "unit": ""
+        },
+        {
+          "id": "FM1-010",
+          "position": "Engineer",
+          "unit": "/MA CU/ทีมช่าง"
+        },
+        {
+          "id": "FM1-011",
+          "position": "Sr.Technician",
+          "unit": "/MA CU/ทีมช่าง"
+        },
+        {
+          "id": "FM1-012",
+          "position": "Technician",
+          "unit": "/MA CU/ทีมช่าง"
+        },
+        {
+          "id": "FM1-013",
+          "position": "Technician",
+          "unit": "/MA CU/ทีมช่าง"
+        },
+        {
+          "id": "FM1-014",
+          "position": "Technician",
+          "unit": "/MA CU/ทีมช่าง"
+        },
+        {
+          "id": "FM1-015",
+          "position": "Technician",
+          "unit": "/MA CU/ทีมช่าง"
+        },
+        {
+          "id": "FM1-016",
+          "position": "Technician",
+          "unit": "/MA CU/ทีมช่าง"
+        },
+        {
+          "id": "FM1-017",
+          "position": "Technician",
+          "unit": "/MA CU/ทีมช่าง"
+        },
+        {
+          "id": "FM1-018",
+          "position": "Technician",
+          "unit": "/MA CU/ทีมช่าง"
+        },
+        {
+          "id": "FM1-019",
+          "position": "Technician",
+          "unit": "/MA CU/ทีมช่าง"
+        },
+        {
+          "id": "FM1-020",
+          "position": "Technician",
+          "unit": "/MA CU/ทีมช่าง"
+        },
+        {
+          "id": "FM1-021",
+          "position": "Technician",
+          "unit": "/MA CU/ทีมช่าง"
+        },
+        {
+          "id": "FM1-022",
+          "position": "Officer",
+          "unit": "/MA CU/Support"
+        },
+        {
+          "id": "FM1-023",
+          "position": "Officer",
+          "unit": "/MA CU/Support"
+        }
+      ],
+      "tor": {
+        "total": 15,
+        "cards": [
+          {
+            "id": "FM1-001",
+            "pos": "Manager"
+          },
+          {
+            "id": "FM1-010",
+            "pos": "Engineer"
+          },
+          {
+            "id": "FM1-011",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "FM1-012",
+            "pos": "Technician"
+          },
+          {
+            "id": "FM1-013",
+            "pos": "Technician"
+          },
+          {
+            "id": "FM1-014",
+            "pos": "Technician"
+          },
+          {
+            "id": "FM1-015",
+            "pos": "Technician"
+          },
+          {
+            "id": "FM1-016",
+            "pos": "Technician"
+          },
+          {
+            "id": "FM1-017",
+            "pos": "Technician"
+          },
+          {
+            "id": "FM1-018",
+            "pos": "Technician"
+          },
+          {
+            "id": "FM1-019",
+            "pos": "Technician"
+          },
+          {
+            "id": "FM1-020",
+            "pos": "Technician"
+          },
+          {
+            "id": "FM1-021",
+            "pos": "Technician"
+          },
+          {
+            "id": "FM1-022",
+            "pos": "Officer"
+          },
+          {
+            "id": "FM1-023",
+            "pos": "Officer"
+          }
+        ],
+        "groups": [
+          {
+            "name": "ชั้นบริหาร",
+            "cards": [
+              {
+                "id": "FM1-001",
+                "pos": "Manager"
+              }
+            ]
+          },
+          {
+            "name": "MA CU",
+            "cards": [
+              {
+                "id": "FM1-010",
+                "pos": "Engineer"
+              },
+              {
+                "id": "FM1-011",
+                "pos": "Sr.Technician"
+              },
+              {
+                "id": "FM1-012",
+                "pos": "Technician"
+              },
+              {
+                "id": "FM1-013",
+                "pos": "Technician"
+              },
+              {
+                "id": "FM1-014",
+                "pos": "Technician"
+              },
+              {
+                "id": "FM1-015",
+                "pos": "Technician"
+              },
+              {
+                "id": "FM1-016",
+                "pos": "Technician"
+              },
+              {
+                "id": "FM1-017",
+                "pos": "Technician"
+              },
+              {
+                "id": "FM1-018",
+                "pos": "Technician"
+              },
+              {
+                "id": "FM1-019",
+                "pos": "Technician"
+              },
+              {
+                "id": "FM1-020",
+                "pos": "Technician"
+              },
+              {
+                "id": "FM1-021",
+                "pos": "Technician"
+              }
+            ]
+          },
+          {
+            "name": "Support",
+            "cards": [
+              {
+                "id": "FM1-022",
+                "pos": "Officer"
+              },
+              {
+                "id": "FM1-023",
+                "pos": "Officer"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "code": "TOYOTA",
+      "headcount": 8,
+      "needPlan": null,
+      "slots": [
+        {
+          "id": "FM1-002",
+          "position": "Sr.Technician",
+          "unit": "/TOYOTATSUSHO"
+        },
+        {
+          "id": "FM1-003",
+          "position": "Sr.Technician",
+          "unit": "/TOYOTATSUSHO"
+        },
+        {
+          "id": "FM1-004",
+          "position": "Sr.Technician",
+          "unit": "/TOYOTATSUSHO"
+        },
+        {
+          "id": "FM1-005",
+          "position": "Technician",
+          "unit": "/TOYOTATSUSHO"
+        },
+        {
+          "id": "FM1-006",
+          "position": "Technician",
+          "unit": "/TOYOTATSUSHO"
+        },
+        {
+          "id": "FM1-007",
+          "position": "Technician",
+          "unit": "/TOYOTATSUSHO"
+        },
+        {
+          "id": "FM1-008",
+          "position": "Technician",
+          "unit": "/TOYOTATSUSHO"
+        },
+        {
+          "id": "FM1-009",
+          "position": "Technician",
+          "unit": "/TOYOTATSUSHO"
+        }
+      ],
+      "tor": {
+        "total": 8,
+        "cards": [
+          {
+            "id": "FM1-002",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "FM1-003",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "FM1-004",
+            "pos": "Sr.Technician"
+          },
+          {
+            "id": "FM1-005",
+            "pos": "Technician"
+          },
+          {
+            "id": "FM1-006",
+            "pos": "Technician"
+          },
+          {
+            "id": "FM1-007",
+            "pos": "Technician"
+          },
+          {
+            "id": "FM1-008",
+            "pos": "Technician"
+          },
+          {
+            "id": "FM1-009",
+            "pos": "Technician"
+          }
+        ],
+        "groups": [
+          {
+            "name": "Toyota Tsusho",
+            "cards": [
+              {
+                "id": "FM1-002",
+                "pos": "Sr.Technician"
+              },
+              {
+                "id": "FM1-003",
+                "pos": "Sr.Technician"
+              },
+              {
+                "id": "FM1-004",
+                "pos": "Sr.Technician"
+              },
+              {
+                "id": "FM1-005",
+                "pos": "Technician"
+              },
+              {
+                "id": "FM1-006",
+                "pos": "Technician"
+              },
+              {
+                "id": "FM1-007",
+                "pos": "Technician"
+              },
+              {
+                "id": "FM1-008",
+                "pos": "Technician"
+              },
+              {
+                "id": "FM1-009",
+                "pos": "Technician"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "code": "CLOUD11",
+      "headcount": 68,
+      "needPlan": null,
+      "slots": [
+        {
+          "id": "FM1-CLOUD11-001",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-002",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-003",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-004",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-005",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-006",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-007",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-008",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-009",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-010",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-011",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-012",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-013",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-014",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-015",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-016",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-017",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-018",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-019",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-020",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-021",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-022",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-023",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-024",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-025",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-026",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-027",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-028",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-029",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-030",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-031",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-032",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-033",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-034",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-035",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-036",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-037",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-038",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-039",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-040",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-041",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-042",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-043",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-044",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-045",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-046",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-047",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-048",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-049",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-050",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-051",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-052",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-053",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-054",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-055",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-056",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-057",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-058",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-059",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-060",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-061",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-062",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-063",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-064",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-065",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-066",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-067",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        },
+        {
+          "id": "FM1-CLOUD11-068",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Cloud11"
+        }
+      ],
+      "tor": {
+        "total": 68,
+        "cards": [
+          {
+            "id": "FM1-CLOUD11-001",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-002",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-003",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-004",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-005",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-006",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-007",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-008",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-009",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-010",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-011",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-012",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-013",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-014",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-015",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-016",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-017",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-018",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-019",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-020",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-021",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-022",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-023",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-024",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-025",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-026",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-027",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-028",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-029",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-030",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-031",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-032",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-033",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-034",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-035",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-036",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-037",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-038",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-039",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-040",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-041",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-042",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-043",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-044",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-045",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-046",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-047",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-048",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-049",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-050",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-051",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-052",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-053",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-054",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-055",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-056",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-057",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-058",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-059",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-060",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-061",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-062",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-063",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-064",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-065",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-066",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-067",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-CLOUD11-068",
+            "pos": "รอระบุตำแหน่ง"
+          }
+        ]
+      }
+    },
+    {
+      "code": "FORESTIA",
+      "headcount": 14,
+      "needPlan": null,
+      "slots": [
+        {
+          "id": "FM1-FORESTIA-001",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-002",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-003",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-004",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-005",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-006",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-007",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-008",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-009",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-010",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-011",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-012",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-013",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-014",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        }
+      ],
+      "tor": {
+        "total": 14,
+        "cards": [
+          {
+            "id": "FM1-FORESTIA-001",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-002",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-003",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-004",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-005",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-006",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-007",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-008",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-009",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-010",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-011",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-012",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-013",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-014",
+            "pos": "รอระบุตำแหน่ง"
+          }
+        ]
+      }
+    }
+  ],
+  "rules": {
+    "changePlanOnlyOnExplicitUserInstruction": true,
+    "hrImportMayChangePlan": false,
+    "autoAssignToVacantSlots": false,
+    "autoMarkMissingAsResigned": false,
+    "confirmedEmployeeExitKeepsSlot": true,
+    "confirmedEmployeeExitSetsVacant": true,
+    "preserveSlotPositionUnitAndTorSalary": true
+  },
+  "reporting": {
+    "peExcludedStructures": [
+      "CTR"
+    ]
+  },
+  "sha256": "39e8ff874e08edc7b921df7b66e03c09015fc571ffc69446c208b315665f8e0f"
+}
