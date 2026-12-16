@@ -966,7 +966,10 @@ function hireLine(p){
   const h = p.hire; const d = new Date(h.start+'T00:00:00'); const ds = isNaN(d) ? h.start : d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});
   return `<div class="hire${h.future?' fut':''}" title="${esc(h.remark||'')}"><span class="hp">${esc(h.proj||'-')}${h.team?' · '+esc(h.team):''}</span><span class="hs">→ ${esc(h.hint||'')}</span><span class="hd">${h.future?'ยังไม่เริ่ม · เริ่ม ':'เริ่ม '}${esc(ds)}</span></div>`;
 }
+const STRUCTURE_WORK_CAPABILITY={ESM1:'ma',ESM3:'ma',ESM4:'ma',ESM5:'ma',FM1:'ma',MACU:'ma',CLOUD11:'ma',FORESTIA:'ma',MQDC:'ma',ESM2:'gcc',ESM6:'cm',ESM7:'cm'};
+function qualificationsForStructure(p,sc){const q={...(p?.q||{})};const slot=SLOTS[whereIs(p?.key)];const key=STRUCTURE_WORK_CAPABILITY[sc||slot?.sc];if(key&&!q[key])q[key]=p?.hr||slot?.pos||'ตาม Structure';return q;}
 function qualBadges(p){
+  p={...p,q:qualificationsForStructure(p)};
   if (!p.q) return '<div class="qb none">ไม่มีข้อมูลคุณสมบัติ</div>';
   return `<div class="qb"><span class="${p.q.gcc?'on g':''}" title="GCC${p.q.gcc?' · '+esc(p.q.gcc):''}">GCC</span><span class="${p.q.ma?'on m':''}" title="MA MRT${p.q.ma?' · '+esc(p.q.ma):''}">MA</span><span class="${p.q.cm?'on c':''}" title="Construction MRT${p.q.cm?' · '+esc(p.q.cm):''}">C</span></div>`;
 }
@@ -1440,9 +1443,9 @@ function renderQual(){
   const slotRows=[];
   DATA.forEach(st=>walkStruct(st,(slot,unit)=>{
     const original=P(slot),vacant=!original;
-    const person=original?{...original,q:original.q||{}}:{name:'Vacant',emp:'',hr:'',q:{},sum:null,sal_hr:null,x20:null,shift:null};
+    const person=original?{...original,q:qualificationsForStructure(original,st.code)}:{name:'Vacant',emp:'',hr:'',q:{},sum:null,sal_hr:null,x20:null,shift:null};
     person.sal_bu = vacant ? (slot.sal_bu??null) : (original.sal_bu??slot.sal_bu??null);
-    slotRows.push({p:person,vacant,hasQualifications:!!original?.q,sc:st.code,sname:st.name,unit,pos:slot.pos,sal:peSalary(st.code,slot.sal),id:slot.id});
+    slotRows.push({p:person,vacant,hasQualifications:!!original&&(!!original.q||!!STRUCTURE_WORK_CAPABILITY[st.code]),sc:st.code,sname:st.name,unit,pos:slot.pos,sal:peSalary(st.code,slot.sal),id:slot.id});
   }));
   const everyone = slotRows.filter(r=>!selectedStructure||r.sc===selectedStructure).filter(r=>!searchQ || matchesCurrentSearch(r.p) || (r.vacant&&normS(searchQ).split(' ').every(term=>normS(['Vacant',r.pos,r.sc,r.sname,r.unit].join(' ')).includes(term)))); const all = everyone.filter(x => !qf.sc || x.sc===qf.sc);
   const scCounts = {}; everyone.forEach(x => { if (true) scCounts[x.sc]=(scCounts[x.sc]||0)+1; });
