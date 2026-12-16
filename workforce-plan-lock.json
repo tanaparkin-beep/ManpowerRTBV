@@ -3631,72 +3631,72 @@
         {
           "id": "FM1-010",
           "position": "Engineer",
-          "unit": "/MA CU/ทีมช่าง"
+          "unit": "/MA CRA/ทีมช่าง"
         },
         {
           "id": "FM1-011",
           "position": "Sr.Technician",
-          "unit": "/MA CU/ทีมช่าง"
+          "unit": "/MA CRA/ทีมช่าง"
         },
         {
           "id": "FM1-012",
           "position": "Technician",
-          "unit": "/MA CU/ทีมช่าง"
+          "unit": "/MA CRA/ทีมช่าง"
         },
         {
           "id": "FM1-013",
           "position": "Technician",
-          "unit": "/MA CU/ทีมช่าง"
+          "unit": "/MA CRA/ทีมช่าง"
         },
         {
           "id": "FM1-014",
           "position": "Technician",
-          "unit": "/MA CU/ทีมช่าง"
+          "unit": "/MA CRA/ทีมช่าง"
         },
         {
           "id": "FM1-015",
           "position": "Technician",
-          "unit": "/MA CU/ทีมช่าง"
+          "unit": "/MA CRA/ทีมช่าง"
         },
         {
           "id": "FM1-016",
           "position": "Technician",
-          "unit": "/MA CU/ทีมช่าง"
+          "unit": "/MA CRA/ทีมช่าง"
         },
         {
           "id": "FM1-017",
           "position": "Technician",
-          "unit": "/MA CU/ทีมช่าง"
+          "unit": "/MA CRA/ทีมช่าง"
         },
         {
           "id": "FM1-018",
           "position": "Technician",
-          "unit": "/MA CU/ทีมช่าง"
+          "unit": "/MA CRA/ทีมช่าง"
         },
         {
           "id": "FM1-019",
           "position": "Technician",
-          "unit": "/MA CU/ทีมช่าง"
+          "unit": "/MA CRA/ทีมช่าง"
         },
         {
           "id": "FM1-020",
           "position": "Technician",
-          "unit": "/MA CU/ทีมช่าง"
+          "unit": "/MA CRA/ทีมช่าง"
         },
         {
           "id": "FM1-021",
           "position": "Technician",
-          "unit": "/MA CU/ทีมช่าง"
+          "unit": "/MA CRA/ทีมช่าง"
         },
         {
           "id": "FM1-022",
           "position": "Officer",
-          "unit": "/MA CU/Support"
+          "unit": "/MA CRA/Support"
         },
         {
           "id": "FM1-023",
           "position": "Officer",
-          "unit": "/MA CU/Support"
+          "unit": "/MA CRA/Support"
         }
       ],
       "tor": {
@@ -3774,7 +3774,7 @@
             ]
           },
           {
-            "name": "MA CU",
+            "name": "MA CRA",
             "cards": [
               {
                 "id": "FM1-010",
@@ -4808,5 +4808,5 @@
       "CTR"
     ]
   },
-  "sha256": "ab9ef5fff2f27526f9b5aec95b3a3ecc2307cf8ba2549f2f6ec716d14941592a"
+  "sha256": "bd524e46cb47cefb6162586ff8cc49e3d49dae104381983be76d05049df81bb3"
 }
