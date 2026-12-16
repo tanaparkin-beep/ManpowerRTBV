@@ -705,6 +705,10 @@ body{padding:28px clamp(20px,3vw,48px) 56px}.top{gap:24px;margin-bottom:24px}.ey
 #grid.single-structure>.ov{width:100%;min-height:0}
 
 .venn .venn-region{cursor:pointer;outline:none}.venn .venn-region text{pointer-events:auto;cursor:pointer}.venn .venn-region:hover rect,.venn .venn-region:focus rect{fill:rgba(0,113,227,.10);stroke:#0071E3;stroke-width:1}.venn .venn-region.sel rect{fill:rgba(0,113,227,.15);stroke:#0071E3;stroke-width:1.5}
+
+.summary-project-link{color:inherit;font-weight:600;text-decoration:none;display:inline-block;padding:4px 0;border-bottom:1px solid transparent}.summary-project-link:hover,.summary-project-link:focus-visible{color:#0071E3;border-bottom-color:#0071E3;outline:none}
+.back-to-top{position:fixed;right:26px;bottom:26px;z-index:150;border:1px solid #D2D2D7;border-radius:999px;background:rgba(255,255,255,.96);color:#0062C4;padding:12px 18px;box-shadow:0 4px 20px rgba(0,0,0,.1);cursor:pointer;font:inherit}
+@media print{.back-to-top{display:none!important}}
 </style>
 <div class="gate" id="gate" hidden>
   <form class="gate-box" id="pwform" autocomplete="off">
@@ -761,6 +765,7 @@ body{padding:28px clamp(20px,3vw,48px) 56px}.top{gap:24px;margin-bottom:24px}.ey
 
 <div class="pool" id="qual"></div>
 
+<button type="button" class="back-to-top" id="back-to-top" aria-label="กลับขึ้นบนสุด" hidden>↑ กลับขึ้นบนสุด</button>
 <div class="legend" id="legend"></div>
 <div class="dock" id="dock" hidden></div>
 <div class="modal" id="picker" hidden></div>
@@ -770,6 +775,8 @@ body{padding:28px clamp(20px,3vw,48px) 56px}.top{gap:24px;margin-bottom:24px}.ey
 <script>
 const TOR_ONLY = false;
 function startApp(RAW, ROLE){
+const topButton=document.getElementById('back-to-top');const updateTopButton=()=>{topButton.hidden=window.scrollY<350;};topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));window.addEventListener('scroll',updateTopButton,{passive:true});updateTopButton();
+
 const SCOPED_ESM5=['ESM5','IBL'].includes(RAW.scope);
 if(SCOPED_ESM5)document.body.classList.add('scope-esm5');
 const PE_LOCK = RAW.planLock.totalNeed;
@@ -1031,6 +1038,8 @@ function salarySummary(s){
   </div>`;
 }
 let selected = SCOPED_ESM5?RAW.structures[0].code:'ALL';
+if(!SCOPED_ESM5){const linked=new URLSearchParams(location.hash.slice(1)).get('structure');if(DATA.some(s=>s.code===linked))selected=linked;}
+
 let viewAll = (() => { try { return localStorage.getItem('rtb-org-viewall') === '1'; } catch(e){ return false; } })();
 function chartHtml(s){
   if(s.unnamedActual&&!torView)return `<div class="chart" data-code="${s.code}"><div class="notice"><b>Actual ${s.unnamedActual} คน</b> ยังไม่มีรายชื่อและตำแหน่ง · BU ${overviewBUCount(s)} อัตรา · เกิน BU ${s.unnamedActual-overviewBUCount(s)} คน</div></div>`;
@@ -1320,6 +1329,8 @@ function overviewBUCount(structure){
   return Object.values(counts).reduce((sum,count)=>sum+count,0);
 }
 function renderGrid(){
+  if(!SCOPED_ESM5){const hash=DATA.some(s=>s.code===selected)?'#structure='+encodeURIComponent(selected):'';if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash);}
+
   const scopedOverview=DATA.some(s=>s.code===selected);
   const overviewStructures=scopedOverview?DATA.filter(s=>s.code===selected):DATA;
   document.getElementById('grid').classList.toggle('single-structure',scopedOverview);
@@ -1668,7 +1679,7 @@ function renderPositions(){
     const entries=Object.values(projectCounts[project.code]||{});
     if(!entries.some(e=>e.t||e.n||e.b||e.a))return '';
     const sum=field=>entries.reduce((n,e)=>n+(e[field]||0),0);
-    return `<tr><td>${esc(summaryProjectName(project.code))}</td><td class="r mono">${sum('t')}</td><td class="r mono">${sum('n')}</td><td class="r mono">${showBU(sum('b'))}</td><td class="r mono">${sum('a')}</td>${moneyCells(summaryMoney?.projects[project.code])}</tr>`;
+    return `<tr><td><a class="summary-project-link" data-project="${project.code}" href="#structure=${project.code}" aria-label="เปิดผัง ${esc(summaryProjectName(project.code))}">${esc(summaryProjectName(project.code))}</a></td><td class="r mono">${sum('t')}</td><td class="r mono">${sum('n')}</td><td class="r mono">${showBU(sum('b'))}</td><td class="r mono">${sum('a')}</td>${moneyCells(summaryMoney?.projects[project.code])}</tr>`;
   }).join('');
   const annualBudget=10542550.63;
   const budgetDifference = value => `${value>annualBudget?'เกิน':value<annualBudget?'ต่ำกว่า':'เท่ากับ'} ${Math.abs(value-annualBudget).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
@@ -1692,6 +1703,7 @@ function renderPositions(){
         const v = (e.b ?? 0)-e.a, fill = percent(e.a,e.b), breakdown=DATA.map(project=>detailRows(r,project.code)).join('');
         return `<tr><td class="mono dim">${index+1}</td><td><span class="dot" style="background:${rc(r)}"></span><b style="color:${rc(r)}">${esc(r)}</b></td><td class="r mono">${e.t}</td><td class="r mono">${e.n}</td><td class="r mono">${showBU(e.b)}</td><td class="r mono">${e.a||'<span class="none">-</span>'}</td><td class="r mono ${v?'over':'dim'}">${breakdown?`<button type="button" class="pos-expand" aria-expanded="false" aria-controls="pos-detail-${i}" title="ดูรายละเอียดตำแหน่ง ${esc(r)}">${signedDifference(v)} <span aria-hidden="true">▸</span></button>`:'—'}</td></tr>${breakdown?`<tr id="pos-detail-${i}" hidden><td colspan="7" class="pos-detail"><b>${esc(r)} · รายละเอียดแยกตาม Structure / โครงการ</b><div class="h2sub">เทียบจำนวนคนตาม Actual กับ BU ในแต่ละ Structure · รวมโครงการที่ยอดตรงกัน${normS(searchQ)?' · เฉพาะผลค้นหาปัจจุบัน':''}</div><table class="mt"><thead><tr><th>Structure / โครงการ</th><th class="r">TOR</th><th class="r">PE</th><th class="r">BU</th><th class="r">มีคน (Actual)</th><th class="r">ขาด / เกิน</th></tr></thead><tbody>${breakdown}</tbody></table></td></tr>`:''}`; }).join('')}
     </tbody><tfoot><tr><td></td><td><b>รวมทั้ง Facility Engineering &amp; Operation</b></td><td class="r mono"><b>${torTotal}</b></td><td class="r mono"><b>${tot}</b></td><td class="r mono"><b>${showBU(buTotal)}</b></td><td class="r mono"><b>${act}</b></td><td class="r mono ${!searching && difference?'over':'dim'}"><b>${searching?'—':signedDifference(difference)}</b></td></tr></tfoot></table></div></details>`;
+  el.querySelectorAll('.summary-project-link').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();selected=link.dataset.project;viewAll=false;try{localStorage.setItem('rtb-org-viewall','0');}catch(err){}renderGrid();renderPanel();document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'});}));
   el.querySelectorAll('.pos-expand').forEach(button=>button.addEventListener('click',()=>{
     const open=button.getAttribute('aria-expanded')!=='true';
     button.setAttribute('aria-expanded',String(open));
