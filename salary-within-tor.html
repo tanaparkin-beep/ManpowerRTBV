@@ -741,13 +741,14 @@ body{padding:28px clamp(20px,3vw,48px) 56px}.top{gap:24px;margin-bottom:24px}.ey
 
 <div class="pool" id="positions" style="margin-top:0"></div>
 
+<div class="tabs" id="tabs"></div>
+<div class="panel" id="panel"></div>
+
 <h2>ภาพรวมทุก Structure <span style="font-size:.65em;font-weight:400;color:var(--muted)">· BU เทียบ Actual</span></h2>
 <div class="h2sub">BU = กรอบอัตรากำลังตามงบประมาณ · Actual = จำนวนพนักงานตามตำแหน่งจริง · ขาด / เกิน = BU − Actual (ค่าบวก = ขาด, ค่าลบ = เกิน, 0 = ครบ) · คลิกเพื่อเปิดผัง</div>
 <div class="alert" id="alert" hidden></div>
 <div class="grid" id="grid"></div>
 
-<div class="tabs" id="tabs"></div>
-<div class="panel" id="panel"></div>
 
 <div class="pool" id="pool"></div>
 
@@ -1123,6 +1124,7 @@ function panelHead(s){
   return `<div class="panel-head" id="ph-${s.code}"><h2>${esc(s.name)}</h2><span class="en">${esc(s.en)}</span><span class="pills"><span class="pill hc">HC ${s.hc}</span><span class="pill act">Active ${a}</span><span class="pill vac"${v?'':' data-zero="1"'}>Vacant ${v}</span></span></div>`;
 }
 function renderPanel(){
+  if(!SCOPED_ESM5)renderQual();
   const p = document.getElementById('panel');
   if (selected === 'RESIGNED') {
     const people=RAW.resigned||[];
@@ -1328,7 +1330,7 @@ function renderGrid(){
     el.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();}});
   });
 
-  document.querySelectorAll('.ov[data-code],.tab').forEach(el => el.addEventListener('click', () => { selected = el.dataset.code; if (selected==='ALL' && viewAll){ viewAll = false; try{localStorage.setItem('rtb-org-viewall','0');}catch(e){} } renderGrid(); if (!viewAll || selected==='ALL') renderPanel(); (document.getElementById('ph-'+selected) || document.getElementById('panel')).scrollIntoView({behavior:'smooth',block:'start'}); }));
+  document.querySelectorAll('.ov[data-code],.tab').forEach(el => el.addEventListener('click', () => { selected = el.dataset.code; if (selected==='ALL' && viewAll){ viewAll = false; try{localStorage.setItem('rtb-org-viewall','0');}catch(e){} } renderGrid(); renderQual(); if (!viewAll || selected==='ALL') renderPanel(); (document.getElementById('ph-'+selected) || document.getElementById('panel')).scrollIntoView({behavior:'smooth',block:'start'}); }));
 }
 function renderPool(){
   if(HIDE_POOL){const el=document.getElementById('pool');el.hidden=true;el.replaceChildren();return;}
@@ -1369,30 +1371,7 @@ function mismatchRows(){
   rows.forEach(r => { r.lvl = cmpLevel(r.tor, r.hr); r.diff = (r.sal_tor!=null && r.sal_hr!=null) ? r.sal_tor - r.sal_hr : null; });
   return rows.sort((a,b) => order.indexOf(a.sc)-order.indexOf(b.sc) || rank(a.tor)-rank(b.tor));
 }
-function renderMismatch(){
-  if (ROLE !== 'full') { const section = document.getElementById('mismatch'); section.replaceChildren(); section.hidden = true; return; }
-  const el = document.getElementById('mismatch'); el.hidden = torView; if (torView) return; const rows = mismatchRows().filter(r=>r.sc!=='CTR' && matchesCurrentSearch(r.p));
-  const n = rows.length, hi = rows.filter(r=>r.lvl==='PE สูงกว่า').length, lo = rows.filter(r=>r.lvl==='PE ต่ำกว่า').length, na = rows.filter(r=>r.lvl==='-').length;
-  const diff = rows.reduce((a,r)=>a+(r.diff||0),0);
-  const trans = {}; rows.forEach(r => { const k = r.tor+'→'+r.hr; (trans[k] ||= {tor:r.tor, hr:r.hr, n:0}).n++; });
-  const tl = Object.values(trans).sort((a,b)=>b.n-a.n || rank(a.tor)-rank(b.tor));
-  const sgn = v => v==null ? '<span class="none">-</span>' : (v>0?'+':(v<0?'−':''))+num(Math.abs(v));
-  const projectOver = DATA.filter(st=>st.code!=='CTR').map(st=>{
-    const selected=rows.filter(r=>r.sc===st.code);
-    const excess=selected.reduce((sum,r)=>sum+r.sal_hr-r.sal_tor,0);
-    return `<div class="kpi"><div class="l">${esc(st.name)}</div><div class="v" style="font-size:20px">${selected.length} คน</div><div class="s salk" style="color:var(--sal-over)">เกิน ${num(excess)} บาท/เดือน</div></div>`;
-  }).join('');
-  el.innerHTML = `<div class="pool-head"><h3>คนที่เงินเดือน Actual เกิน PE</h3><span class="pill vac"${n?'':' data-zero="1"'}>${n} คน</span></div>
-    <div class="h2sub">ไม่รวมProject Support & Special Project · เฉพาะคนที่มีข้อมูลเงินเดือนทั้งสองฝั่ง และเงินเดือนรวม Actual สูงกว่าเงินเดือน PE ของช่องที่อยู่ · ฝั่ง Actual = เงินเดือน + Additional 20% + ค่ากะ (ชี้ที่ตัวเลขเห็นรายละเอียด) · คำนวณจากผังปัจจุบัน</div>
-    <div class="salbox keep" style="margin-top:0">
-      <div class="kpi"><div class="l">Actual เกิน PE</div><div class="v" style="font-size:20px;color:var(--vacant)">${n}</div><div class="s">จาก ${normS(searchQ)?searchPeople(searchQ).length:Object.values(state.assign).filter(Boolean).length + (HIDE_POOL?0:state.pool.length)} คน</div></div>
-      <div class="kpi salk"><div class="l">ส่วนต่างเงินเดือนรวม</div><div class="v" style="font-size:20px;color:${diff<0?'var(--sal-over)':(diff>0?'var(--sal-under)':'inherit')}">${sgn(diff)}</div><div class="s">PE − รวมฝั่ง Actual (เงินเดือน + 20% + ค่ากะ) · ลบ = Actual จ่ายสูงกว่า PE</div></div>
-    </div>
-    <div class="salbox keep" style="margin-top:0;flex-wrap:wrap">${projectOver}</div>
-    <div class="tblwrap"><table class="mt"><thead><tr><th>Structure</th><th>หน่วยงาน</th><th>ชื่อ - นามสกุล</th><th>ตำแหน่ง PE</th><th>ตำแหน่ง Actual</th><th class="r salcol">เงินเดือน PE</th><th class="r salcol">รวมฝั่ง Actual</th><th class="r salcol">ส่วนต่าง (PE − Actual)</th></tr></thead><tbody>
-    ${rows.map(r => `<tr><td>${esc(r.sname)}</td><td>${esc(r.unit)}</td><td>${esc(r.p.name)}<span class="p-id">${esc(r.p.emp||'')}</span></td><td><span class="chip" style="--c:${rc(r.tor)}">${esc(r.tor)}</span></td><td><span class="chip" style="--c:${rc(r.hr)}">${esc(r.hr)}</span></td><td class="r mono salcol">${fmt(r.sal_tor)}</td><td class="r mono salcol" title="เงินเดือน ${num(r.p.sal_hr??0)} + 20% ${num(r.p.x20??0)} + ค่ากะ ${num(r.p.shift??0)}">${fmt(r.sal_hr)}</td><td class="r mono salcol ${r.diff<0?'over':(r.diff>0?'under':'')}">${sgn(r.diff)}</td></tr>`).join('')}
-    </tbody></table></div>`;
-}
+function renderMismatch(){const section=document.getElementById('mismatch');section.replaceChildren();section.hidden=true;}
 /* ---------- qualifications: GCC / MA MRT / Construction MRT ---------- */
 let qualFilter = null;   // set/combo (mutually exclusive main facet)
 let qf = {sc:null, pos:null, hrpos:null, exp:null, elec:null, kw:null, deg:null};   // extra facets
@@ -1415,11 +1394,14 @@ function activePeople(){
 }
 let qSalary = {status:'', min:'', max:''};
 let qColumns = {};
+let rosterSelection = null;
 let closeColumnFilter = null;
 function renderQual(){
   if(closeColumnFilter)closeColumnFilter();
   if (ROLE !== 'full') { const section = document.getElementById('qual'); section.replaceChildren(); section.hidden = true; return; }
   const el = document.getElementById('qual'); el.hidden = torView; if (torView) return;
+  const selectedStructure=DATA.some(s=>s.code===selected)?selected:null;
+  if(rosterSelection!==selectedStructure){rosterSelection=selectedStructure;qf.sc=selectedStructure;qualFilter=null;qColumns={};qf.pos=null;qf.hrpos=null;qf.exp=null;qf.elec=null;qf.kw=null;qf.deg=null;}
   const slotRows=[];
   DATA.forEach(st=>walkStruct(st,(slot,unit)=>{
     const original=P(slot),vacant=!original;
@@ -1427,9 +1409,9 @@ function renderQual(){
     person.sal_bu = vacant ? (slot.sal_bu??null) : (original.sal_bu??slot.sal_bu??null);
     slotRows.push({p:person,vacant,hasQualifications:!!original?.q,sc:st.code,sname:st.name,unit,pos:slot.pos,sal:peSalary(st.code,slot.sal),id:slot.id});
   }));
-  const everyone = slotRows.filter(r=>!searchQ || matchesCurrentSearch(r.p) || (r.vacant&&normS(searchQ).split(' ').every(term=>normS(['Vacant',r.pos,r.sc,r.sname,r.unit].join(' ')).includes(term)))); const all = everyone.filter(x => !qf.sc || x.sc===qf.sc);
+  const everyone = slotRows.filter(r=>!selectedStructure||r.sc===selectedStructure).filter(r=>!searchQ || matchesCurrentSearch(r.p) || (r.vacant&&normS(searchQ).split(' ').every(term=>normS(['Vacant',r.pos,r.sc,r.sname,r.unit].join(' ')).includes(term)))); const all = everyone.filter(x => !qf.sc || x.sc===qf.sc);
   const scCounts = {}; everyone.forEach(x => { if (true) scCounts[x.sc]=(scCounts[x.sc]||0)+1; });
-  const scBar = `<div class="scbar"><span class="zl">Structure</span><button type="button" class="tbtn sc${qf.sc?'':' on'}" data-sc="">ทั้ง RTB <b>${everyone.length}</b></button>${DATA.map(s => `<button type="button" class="tbtn sc${qf.sc===s.code?' on':''}" data-sc="${s.code}">${esc(s.name)} <b>${scCounts[s.code]||0}</b></button>`).join('')}</div>`;
+  const scBar = selectedStructure?`<div class="scbar"><span class="zl">Structure ที่เลือก</span><b>${esc(DATA.find(s=>s.code===selectedStructure).name)}</b><span>${everyone.length} อัตรา</span></div>`:`<div class="scbar"><span class="zl">Structure</span><button type="button" class="tbtn sc${qf.sc?'':' on'}" data-sc="">ทั้ง RTB <b>${everyone.length}</b></button>${DATA.map(s => `<button type="button" class="tbtn sc${qf.sc===s.code?' on':''}" data-sc="${s.code}">${esc(s.name)} <b>${scCounts[s.code]||0}</b></button>`).join('')}</div>`;
   const withQ = all.filter(x => x.hasQualifications), noQ = all.filter(x=>!x.vacant&&!x.hasQualifications).length;
   const n = withQ.length;
   const cnt = k => withQ.filter(x => x.p.q[k]).length;
