@@ -1850,6 +1850,11 @@
           "unit": "/FDA&FPSG/ทีม 1"
         },
         {
+          "id": "ESM4-041",
+          "position": "Technician",
+          "unit": "/FDA&FPSG/ทีม 1"
+        },
+        {
           "id": "ESM4-014",
           "position": "Technician",
           "unit": "/FDA&FPSG/ทีม 2"
@@ -1938,11 +1943,6 @@
           "id": "ESM4-038",
           "position": "Technician",
           "unit": "/FDA&FPSG/ทีม 3"
-        },
-        {
-          "id": "ESM4-041",
-          "position": "Technician",
-          "unit": "/FDA&FPSG"
         },
         {
           "id": "ESM4-030",
@@ -4799,5 +4799,5 @@
       "CTR"
     ]
   },
-  "sha256": "2229432837b046e5136a3ee47941920da6ff8bd923f2ca3c193a700b92a61389"
+  "sha256": "a84c9103232649bee9bc4bd6d597f66dd96b15653cdee095ebcf340377e63a97"
 }
