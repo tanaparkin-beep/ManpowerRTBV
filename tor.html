@@ -676,6 +676,8 @@ body{padding:28px clamp(20px,3vw,48px) 56px}.top{gap:24px;margin-bottom:24px}.ey
 .zoomwrap{cursor:grab;overscroll-behavior-x:contain;scrollbar-width:auto;scrollbar-color:#A1A1AA #F5F5F7}.zoomwrap.is-panning,.zoomwrap.is-panning *{cursor:grabbing!important;user-select:none!important}.zoomwrap:focus-visible{outline:2px solid #0071E3;outline-offset:2px}.zoomwrap::-webkit-scrollbar{height:12px}.zoomwrap::-webkit-scrollbar-thumb{background:#A1A1AA;border:3px solid #F5F5F7;border-radius:8px}.zoomwrap::-webkit-scrollbar-track{background:#F5F5F7}
 
 .p-work-title{white-space:normal!important;overflow-wrap:anywhere;line-height:1.4!important;padding-right:4px}
+
+.chart[data-code="ALL"]>.tier>.overview-head-card{text-align:center}.chart[data-code="ALL"]>.tier>.overview-head-card .p-name{text-align:center;justify-content:center}.chart[data-code="ALL"]>.tier>.overview-head-card .p-role{white-space:normal!important;justify-content:center}.chart[data-code="ALL"]>.tier>.overview-head-card .p-role span{white-space:normal!important;overflow-wrap:normal;line-height:1.5}
 </style>
 <div class="gate" id="gate" hidden>
   <form class="gate-box" id="pwform" autocomplete="off">
@@ -1077,11 +1079,16 @@ function chartAllHtml(){
     return `<div class="branch"><div class="col-head civil-type-label project-label t-brown"><div class="col-name">${leader.code==='MACU'?'FM1':'FM2'}</div></div><div class="branch-row">${manager.slice(0,-6)}${units}</div></div></div>`;
   };
   let html = `<div class="chart" data-code="ALL">`;
-  if (head) html += `<div class="tier">${card(head, true)}</div>`;
+  if (head) html += `<div class="tier">${card(head, true).replace('class="card ','class="card overview-head-card ').replaceAll('>Head of<','>Head of Facility Engineering &amp; Operation<')}</div>`;
   const mainGroups = ['Facility Management','Project Support'];
   html += `<div class="branch-row work-groups">${mainGroups.map((name,index)=>{
     const group = ctr?.cols.find(c=>c.name===name);
-    const content = group ? colHtml({...overviewGroup(group),name:name==='Project Support'?'Project Support':name==='Facility Management'?'Facility Engineering':name},TONES[(index===0?0:2)%TONES.length]) : `<div class="col"><div class="col-head">${esc(name)}</div></div>`;
+    let content = group ? colHtml({...overviewGroup(group),name:name==='Project Support'?'Project Support':name==='Facility Management'?'Facility Engineering':name},TONES[(index===0?0:2)%TONES.length]) : `<div class="col"><div class="col-head">${esc(name)}</div></div>`;
+    const sideStructures=DATA.filter(st=>name==='Facility Management'?!['CTR','ESM6','ESM7'].includes(st.code):['ESM6','ESM7'].includes(st.code));
+    const directSupport=name==='Project Support'&&group?allCards(group):[];
+    const sideHC=sideStructures.reduce((n,st)=>n+overviewBUCount(st),0)+directSupport.length;
+    const sideActual=sideStructures.reduce((n,st)=>n+structureActualCount(st),0)+directSupport.filter(displayedOccupant).length;
+    content=content.replace(/<div class="col-stats">[\s\S]*?<\/div>/,`<div class="col-stats"><span class="pill hc">HC ${sideHC}</span><span class="pill act">A ${sideActual}</span><span class="pill vac">${sideHC>=sideActual?'V '+(sideHC-sideActual):'เกิน '+(sideActual-sideHC)}</span></div>`);
     const children = name==='Facility Management' ? `<div class="branch-row facility-types"><div class="branch"><div class="col-head civil-type-label t-blue"><div class="col-name">Rapid Transit System Business</div></div><div class="branch-row work-projects">${['IBL','BLE','MRTA Network'].map(label=>projectBox(label,'t-blue')).join('')}</div></div><div class="branch"><div class="col-head civil-type-label t-brown"><div class="col-name">Building Services Business</div></div><div class="branch-row work-projects">${projectBox('GCC','t-brown')}${projectStack(['MA CRA','Toyota'])}${projectStack(['Cloud11','Forestia','MQDC Premium Care'])}</div></div></div>` : '';
     const supportCards = name==='Project Support' && group ? allCards(group).filter(c=>!visibleCard(c)) : [];
     const supportLeaderSlot = supportCards.find(c=>c.id==='CTR-003');
