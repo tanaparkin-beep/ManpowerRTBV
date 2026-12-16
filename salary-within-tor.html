@@ -700,6 +700,9 @@ body{padding:28px clamp(20px,3vw,48px) 56px}.top{gap:24px;margin-bottom:24px}.ey
 .chart[data-code="ALL"] .project-support-branch{padding-top:calc(var(--overview-label-height) + var(--overview-gap))}
 
 .summary-projects .summary-project-total{background:#F5F5F7;font-weight:600}.summary-projects .summary-project-child td:first-child{padding-left:28px;color:#515154}.summary-projects .summary-project-child td{border-bottom-color:#F0F0F3}
+
+#grid.single-structure{grid-template-columns:minmax(0,1fr)}
+#grid.single-structure>.ov{width:100%;min-height:0}
 </style>
 <div class="gate" id="gate" hidden>
   <form class="gate-box" id="pwform" autocomplete="off">
@@ -1299,7 +1302,7 @@ function roleTable(s){
 function matchesCurrentSearch(p){ return !normS(searchQ) || !!p && searchPeople(searchQ).some(r=>r.p.key===p.key); }
 function renderFilteredOverview(){
   const results=searchPeople(searchQ);
-  document.getElementById('grid').innerHTML=DATA.map(st=>{
+  document.getElementById('grid').innerHTML=DATA.filter(st=>!DATA.some(s=>s.code===selected)||st.code===selected).map(st=>{
     const main=results.filter(r=>r.loc?.sc===st.code);
     const refs=[];
     const visit=o=>{if(!o||typeof o!=='object')return; for(const ref of o.references||[]) if(results.some(r=>(r.p.emp&&r.p.emp===ref.emp)||r.p.name===ref.name))refs.push({...ref,unit:o.name});for(const k of ['cols','branches','subs','heads'])for(const child of o[k]||[])visit(child);if(o.support)visit(o.support);};visit(st);
@@ -1315,7 +1318,11 @@ function overviewBUCount(structure){
   return Object.values(counts).reduce((sum,count)=>sum+count,0);
 }
 function renderGrid(){
-  document.getElementById('grid').innerHTML = DATA.map(s => { const cs = structCards(s), a = cs.filter(P).length, bu = overviewBUCount(s), pct = bu? Math.round(a/bu*100):0; return `<button class="ov${s.code===selected?' sel':''}" type="button" data-code="${s.code}">
+  const scopedOverview=DATA.some(s=>s.code===selected);
+  const overviewStructures=scopedOverview?DATA.filter(s=>s.code===selected):DATA;
+  document.getElementById('grid').classList.toggle('single-structure',scopedOverview);
+
+  document.getElementById('grid').innerHTML = overviewStructures.map(s => { const cs = structCards(s), a = cs.filter(P).length, bu = overviewBUCount(s), pct = bu? Math.round(a/bu*100):0; return `<button class="ov${s.code===selected?' sel':''}" type="button" data-code="${s.code}">
     <div class="ov-top"><div><div class="ov-name">${esc(s.name)}</div><div class="ov-en">${esc(s.en)}</div></div><div class="ov-hc" title="กรอบ BU">${bu}</div></div>
     <div class="bar"><i style="width:${Math.min(100,pct)}%"></i></div>
     <div class="ov-stats"><span class="pill hc">BU ${bu}</span><span class="pill act">Actual ${a}</span><span class="pill vac"${bu===a?' data-zero="1"':''}>${bu>=a?'ขาด BU':'เกิน BU'} ${Math.abs(bu-a)}</span><span class="pct">${bu?pct+'% ของ BU':'ไม่มีกรอบ BU'}</span></div>
