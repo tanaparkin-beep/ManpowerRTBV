@@ -1,7 +1,7 @@
 {
   "version": "2026-11-06",
   "locked": true,
-  "totalNeed": 456,
+  "totalNeed": 469,
   "structures": [
     {
       "code": "CTR",
@@ -4663,6 +4663,135 @@
           }
         ]
       }
+    },
+    {
+      "code": "MQDC",
+      "headcount": 13,
+      "needPlan": null,
+      "slots": [
+        {
+          "id": "MQDC-001",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/MQDC Premium Care"
+        },
+        {
+          "id": "MQDC-002",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/MQDC Premium Care"
+        },
+        {
+          "id": "MQDC-003",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/MQDC Premium Care"
+        },
+        {
+          "id": "MQDC-004",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/MQDC Premium Care"
+        },
+        {
+          "id": "MQDC-005",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/MQDC Premium Care"
+        },
+        {
+          "id": "MQDC-006",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/MQDC Premium Care"
+        },
+        {
+          "id": "MQDC-007",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/MQDC Premium Care"
+        },
+        {
+          "id": "MQDC-008",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/MQDC Premium Care"
+        },
+        {
+          "id": "MQDC-009",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/MQDC Premium Care"
+        },
+        {
+          "id": "MQDC-010",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/MQDC Premium Care"
+        },
+        {
+          "id": "MQDC-011",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/MQDC Premium Care"
+        },
+        {
+          "id": "MQDC-012",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/MQDC Premium Care"
+        },
+        {
+          "id": "MQDC-013",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/MQDC Premium Care"
+        }
+      ],
+      "tor": {
+        "total": 13,
+        "cards": [
+          {
+            "id": "MQDC-001",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "MQDC-002",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "MQDC-003",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "MQDC-004",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "MQDC-005",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "MQDC-006",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "MQDC-007",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "MQDC-008",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "MQDC-009",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "MQDC-010",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "MQDC-011",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "MQDC-012",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "MQDC-013",
+            "pos": "รอระบุตำแหน่ง"
+          }
+        ]
+      }
     }
   ],
   "rules": {
@@ -4679,5 +4808,5 @@
       "CTR"
     ]
   },
-  "sha256": "952d2f67f58b68a54f9e6b33e6d209bec5cf5f6eea4e2b19ee8bec3c25bcaa29"
+  "sha256": "ab9ef5fff2f27526f9b5aec95b3a3ecc2307cf8ba2549f2f6ec716d14941592a"
 }
