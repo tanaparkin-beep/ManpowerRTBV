@@ -669,6 +669,8 @@ body{padding:28px clamp(20px,3vw,48px) 56px}.top{gap:24px;margin-bottom:24px}.ey
 
 #grid.single-structure{grid-template-columns:minmax(0,1fr)}
 #grid.single-structure>.ov{width:100%;min-height:0}
+
+.venn .venn-region{cursor:pointer;outline:none}.venn .venn-region text{pointer-events:auto;cursor:pointer}.venn .venn-region:hover rect,.venn .venn-region:focus rect{fill:rgba(0,113,227,.10);stroke:#0071E3;stroke-width:1}.venn .venn-region.sel rect{fill:rgba(0,113,227,.15);stroke:#0071E3;stroke-width:1.5}
 </style>
 <div class="gate" id="gate" hidden>
   <form class="gate-box" id="pwform" autocomplete="off">
@@ -1066,7 +1068,7 @@ function chartAllHtml(){
   const mainGroups = ['Facility Management','Project Support & Special Project'];
   html += `<div class="branch-row work-groups">${mainGroups.map((name,index)=>{
     const group = ctr?.cols.find(c=>c.name===name);
-    const content = group ? colHtml({...overviewGroup(group),name:name==='Project Support & Special Project'?'Project Support & Special Project':name==='Facility Management'?'Facility Engineering':name},TONES[(index===0?0:2)%TONES.length]) : `<div class="col"><div class="col-head">${esc(name)}</div></div>`;
+    const content = group ? colHtml({...overviewGroup(group),name:name==='Project Support & Special Project'?'Project Support':name==='Facility Management'?'Facility Engineering':name},TONES[(index===0?0:2)%TONES.length]) : `<div class="col"><div class="col-head">${esc(name)}</div></div>`;
     const children = name==='Facility Management' ? `<div class="branch-row facility-types"><div class="branch"><div class="col-head civil-type-label t-blue"><div class="col-name">Rapid Transit System Business</div></div><div class="branch-row work-projects">${['IBL','BLE','MRTA Network'].map(label=>projectBox(label,'t-blue')).join('')}</div></div><div class="branch"><div class="col-head civil-type-label t-brown"><div class="col-name">Building Services Business</div></div><div class="branch-row work-projects">${projectBox('GCC','t-brown')}${projectStack(['MA CRA','Toyota'])}${projectStack(['Cloud11','Forestia','MQDC Premium Care'])}</div></div></div>` : '';
     const supportCards = name==='Project Support & Special Project' && group ? allCards(group).filter(c=>!visibleCard(c)) : [];
     const supportLeaderSlot = supportCards.find(c=>c.id==='CTR-003');
@@ -1347,18 +1349,18 @@ function renderQual(){
   insights.push(`<b>MA ${pct(m)>=95?'≈ ทั้งหมด':pct(m)+'%'}</b> MA MRT ครอบ ${m}/${n} คน${n-m?` — อีก ${n-m} คนไม่ผ่าน MA MRT`:''}`);
   if (noQ) insights.push(`<b>ไม่มีข้อมูล ${noQ} คน</b> ไม่พบในไฟล์รายชื่อ 9.2.26 จึงไม่นับในวง`);
   const R = 92, cx1 = 150, cy1 = 120, cx2 = 250, cy2 = 120, cx3 = 200, cy3 = 205;
-  const svg = `<svg viewBox="0 0 400 320" class="venn" role="img" aria-label="วงคุณสมบัติ GCC / MA MRT / Construction MRT">
+  const svg = `<svg viewBox="0 0 400 320" class="venn" role="group" aria-label="วงคุณสมบัติ GCC / MA MRT / Construction MRT">
     <g class="vc${sel('set','gcc')}" data-set="gcc"><circle cx="${cx1}" cy="${cy1}" r="${R}" style="--vc:#1E40AF"/><text x="${cx1-60}" y="${cy1-R-8}">GCC · ${g}</text></g>
     <g class="vc${sel('set','ma')}" data-set="ma"><circle cx="${cx2}" cy="${cy2}" r="${R}" style="--vc:#0D9488"/><text x="${cx2+10}" y="${cy2-R-8}">MA MRT · ${m}</text></g>
     <g class="vc${sel('set','cm')}" data-set="cm"><circle cx="${cx3}" cy="${cy3}" r="${R}" style="--vc:#EA580C"/><text x="${cx3-50}" y="${cy3+R+18}">CONSTRUCTION · ${c}</text></g>
     <g class="vn">
-      <text x="${cx1-38}" y="${cy1-8}">${combo['100']||0}</text><text x="${cx1-38}" y="${cy1+8}" class="vl">GCC เท่านั้น</text>
-      <text x="${cx2+38}" y="${cy2-8}">${combo['010']||0}</text><text x="${cx2+38}" y="${cy2+8}" class="vl">MA เท่านั้น</text>
-      <text x="${cx3}" y="${cy3+48}">${combo['001']||0}</text><text x="${cx3}" y="${cy3+64}" class="vl">CM เท่านั้น</text>
-      <text x="200" y="88">${combo['110']||0}</text><text x="200" y="104" class="vl">GCC + MA</text>
-      <text x="${cx1-8}" y="${cy1+64}">${combo['101']||0}</text><text x="${cx1-8}" y="${cy1+80}" class="vl">GCC + CM</text>
-      <text x="${cx2+8}" y="${cy2+64}">${combo['011']||0}</text><text x="${cx2+8}" y="${cy2+80}" class="vl">MA + CM</text>
-      <text x="200" y="150" class="big">${combo['111']||0}</text><text x="200" y="166" class="vl">ครบทั้ง 3</text>
+      <g class="venn-region${sel('combo','100')}" data-combo="100" role="button" tabindex="0" aria-label="GCC เท่านั้น" aria-pressed="${qualFilter?.kind==='combo'&&qualFilter.key==='100'}"><rect x="76" y="96" width="72" height="36" rx="7" fill="transparent"/><text x="${cx1-38}" y="${cy1-8}">${combo['100']||0}</text><text x="${cx1-38}" y="${cy1+8}" class="vl">GCC เท่านั้น</text></g>
+      <g class="venn-region${sel('combo','010')}" data-combo="010" role="button" tabindex="0" aria-label="MA เท่านั้น" aria-pressed="${qualFilter?.kind==='combo'&&qualFilter.key==='010'}"><rect x="252" y="96" width="72" height="36" rx="7" fill="transparent"/><text x="${cx2+38}" y="${cy2-8}">${combo['010']||0}</text><text x="${cx2+38}" y="${cy2+8}" class="vl">MA เท่านั้น</text></g>
+      <g class="venn-region${sel('combo','001')}" data-combo="001" role="button" tabindex="0" aria-label="CM เท่านั้น" aria-pressed="${qualFilter?.kind==='combo'&&qualFilter.key==='001'}"><rect x="164" y="234" width="72" height="36" rx="7" fill="transparent"/><text x="${cx3}" y="${cy3+48}">${combo['001']||0}</text><text x="${cx3}" y="${cy3+64}" class="vl">CM เท่านั้น</text></g>
+      <g class="venn-region${sel('combo','110')}" data-combo="110" role="button" tabindex="0" aria-label="GCC + MA" aria-pressed="${qualFilter?.kind==='combo'&&qualFilter.key==='110'}"><rect x="164" y="71" width="72" height="36" rx="7" fill="transparent"/><text x="200" y="88">${combo['110']||0}</text><text x="200" y="104" class="vl">GCC + MA</text></g>
+      <g class="venn-region${sel('combo','101')}" data-combo="101" role="button" tabindex="0" aria-label="GCC + CM" aria-pressed="${qualFilter?.kind==='combo'&&qualFilter.key==='101'}"><rect x="126" y="177" width="72" height="36" rx="7" fill="transparent"/><text x="${cx1-8}" y="${cy1+64}">${combo['101']||0}</text><text x="${cx1-8}" y="${cy1+80}" class="vl">GCC + CM</text></g>
+      <g class="venn-region${sel('combo','011')}" data-combo="011" role="button" tabindex="0" aria-label="MA + CM" aria-pressed="${qualFilter?.kind==='combo'&&qualFilter.key==='011'}"><rect x="202" y="177" width="72" height="36" rx="7" fill="transparent"/><text x="${cx2+8}" y="${cy2+64}">${combo['011']||0}</text><text x="${cx2+8}" y="${cy2+80}" class="vl">MA + CM</text></g>
+      <g class="venn-region${sel('combo','111')}" data-combo="111" role="button" tabindex="0" aria-label="ครบทั้ง 3" aria-pressed="${qualFilter?.kind==='combo'&&qualFilter.key==='111'}"><rect x="164" y="132" width="72" height="41" rx="7" fill="transparent"/><text x="200" y="150" class="big">${combo['111']||0}</text><text x="200" y="166" class="vl">ครบทั้ง 3</text></g>
     </g></svg>`;
   const rows = Object.keys(COMBO_LABEL).sort((a,b)=>(combo[b]||0)-(combo[a]||0)).map(k => `<button type="button" class="qrow${sel('combo',k)}" data-combo="${k}"><span class="qdots"><i class="${k[0]==='1'?'on g':''}">GCC</i><i class="${k[1]==='1'?'on m':''}">MA</i><i class="${k[2]==='1'?'on c':''}">CM</i></span><span>${COMBO_LABEL[k]}</span><b>${combo[k]||0}</b><span class="qp">${pct(combo[k]||0)}%</span></button>`).join('');
   // filtered list
@@ -1500,6 +1502,7 @@ function renderQual(){
   el.querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => { qf.sc = b.dataset.sc || null; qf.pos = null; qf.hrpos = null; renderQual(); }));
   el.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.set; qualFilter = (qualFilter?.kind==='set' && qualFilter.key===k) ? null : {kind:'set', key:k}; renderQual(); }));
   el.querySelectorAll('[data-combo]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.combo; qualFilter = (qualFilter?.kind==='combo' && qualFilter.key===k) ? null : {kind:'combo', key:k}; renderQual(); }));
+  el.querySelectorAll('.venn-region').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.dispatchEvent(new MouseEvent('click',{bubbles:true}));}}));
   el.querySelector('#qclear')?.addEventListener('click', () => { qualFilter = null; qColumns={}; qSalary={status:'',min:'',max:''}; qf = {sc:null, pos:null, hrpos:null, exp:null, elec:null, kw:null, deg:null}; renderQual(); });
   el.querySelector('#qcopy')?.addEventListener('click', async e => { const hide = document.body.classList.contains('nosal'); const txt = list.map(x => `${x.p.name}\t${x.p.emp||''}${ROLE==='full'?`\t${x.p.proj||''}\t${x.p.rank??''}`:''}\t${x.sname}\t${x.unit}\t${x.pos}\t${x.p.hr||''}\tGCC:${x.p.q.gcc||'-'}\tMA:${x.p.q.ma||'-'}\tCM:${x.p.q.cm||'-'}${hide?'':`\tPE:${x.sal??'-'}\tBU:${bu(x)??'-'}\tActual:${x.p.sum??'-'}\tBU-Actual:${bd(x)??'-'}`}\tExp:${expTxt(x.p.q.exp)}\tช่างไฟ:${x.p.q.elec?x.p.q.elec.s:'-'}\tกว.:${x.p.q.kw?x.p.q.kw.s:'-'}\tวุฒิ:${x.p.q.deg?x.p.q.deg.raw:'-'}`).join('\n'); try { await navigator.clipboard.writeText(txt); e.currentTarget.textContent = `คัดลอกแล้ว ${list.length} รายชื่อ`; } catch(err){ e.currentTarget.textContent = 'คัดลอกไม่ได้ในเบราว์เซอร์นี้'; } });
 }
