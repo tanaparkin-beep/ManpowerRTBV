@@ -1009,7 +1009,7 @@ function chartHtml(s){
   const hasMgmt = mgr.length || specialists.length || other.length;
   const units = [];
   s.branches.forEach((b,i) => units.push(branchHtml(b,i)));
-  s.cols.forEach((c,i) => units.push(colHtml(c, TONES[(i+s.branches.length)%TONES.length])));
+  s.cols.filter(c=>!(s.code==='CTR'&&c.name==='Facility Management')).forEach((c,i) => units.push(colHtml(c, TONES[(i+s.branches.length)%TONES.length])));
   if (s.support) units.push(colHtml(s.support, 't-brown', {en:'SAFETY & ADMIN'}));
   if (units.length){
     html += `<div class="branch-row${hasMgmt?'':' noline'}">${units.map(u => u.startsWith('<div class="branch"') ? u : `<div class="branch">${u}</div>`).join('')}</div>`;
