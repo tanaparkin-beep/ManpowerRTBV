@@ -673,7 +673,7 @@ body{padding:28px clamp(20px,3vw,48px) 56px}.top{gap:24px;margin-bottom:24px}.ey
 .venn .venn-region{cursor:pointer;outline:none}.venn .venn-region text{pointer-events:auto;cursor:pointer}.venn .venn-region:hover rect,.venn .venn-region:focus rect{fill:rgba(0,113,227,.10);stroke:#0071E3;stroke-width:1}.venn .venn-region.sel rect{fill:rgba(0,113,227,.15);stroke:#0071E3;stroke-width:1.5}
 .back-to-top{position:fixed;right:26px;bottom:26px;z-index:150;border:1px solid #D2D2D7;border-radius:999px;background:rgba(255,255,255,.96);color:#0062C4;padding:12px 18px;box-shadow:0 4px 20px rgba(0,0,0,.1);cursor:pointer;font:inherit}
 @media print{.back-to-top{display:none!important}}
-.zoomwrap{overscroll-behavior-x:contain;scrollbar-width:auto;scrollbar-color:#A1A1AA #F5F5F7}.zoomwrap:focus-visible{outline:2px solid #0071E3;outline-offset:2px}.zoomwrap::-webkit-scrollbar{height:12px}.zoomwrap::-webkit-scrollbar-thumb{background:#A1A1AA;border:3px solid #F5F5F7;border-radius:8px}.zoomwrap::-webkit-scrollbar-track{background:#F5F5F7}
+.zoomwrap{cursor:grab;overscroll-behavior-x:contain;scrollbar-width:auto;scrollbar-color:#A1A1AA #F5F5F7}.zoomwrap.is-panning,.zoomwrap.is-panning *{cursor:grabbing!important;user-select:none!important}.zoomwrap:focus-visible{outline:2px solid #0071E3;outline-offset:2px}.zoomwrap::-webkit-scrollbar{height:12px}.zoomwrap::-webkit-scrollbar-thumb{background:#A1A1AA;border:3px solid #F5F5F7;border-radius:8px}.zoomwrap::-webkit-scrollbar-track{background:#F5F5F7}
 </style>
 <div class="gate" id="gate" hidden>
   <form class="gate-box" id="pwform" autocomplete="off">
@@ -1103,7 +1103,7 @@ function renderPanel(){
   }
 
   const zb = `<div class="zoombar"><span class="zl">ย่อ/ขยายผัง</span><button type="button" class="tbtn zb${zoom.mode==='fitw'?' on':''}" data-zoom="fitw">พอดีความกว้าง</button><button type="button" class="tbtn zb${zoom.mode==='fitall'?' on':''}" data-zoom="fitall">พอดีทั้งผัง</button><button type="button" class="tbtn zb${zoom.mode==='100'?' on':''}" data-zoom="100">100%</button><input type="range" id="zoomrange" min="25" max="100" step="1" value="${Math.round(zoom.scale*100)}" aria-label="ระดับย่อขยาย"><span class="zv" id="zoomval">${Math.round(zoom.scale*100)}%</span>
-    <span class="zsep"></span><button type="button" class="tbtn" data-pan="-1" aria-label="เลื่อนผังไปทางซ้าย">← ซ้าย</button><button type="button" class="tbtn" data-pan="1" aria-label="เลื่อนผังไปทางขวา">ขวา →</button><span class="zsep"></span><button type="button" class="tbtn${viewAll?' on':''}" id="viewall">${viewAll?'✓ แสดงทุก Structure':'แสดงทุก Structure'}</button><span class="zhint">${viewAll?'ลากการ์ดข้าม Structure ได้ตรง ๆ':'ลากการ์ดไปชี้ค้างที่แท็บ Structure อื่นเพื่อสลับผังแล้ววาง'}</span></div>`;
+    <span class="zsep"></span><span class="zsep"></span><button type="button" class="tbtn${viewAll?' on':''}" id="viewall">${viewAll?'✓ แสดงทุก Structure':'แสดงทุก Structure'}</button><span class="zhint">${viewAll?'ลากการ์ดข้าม Structure ได้ตรง ๆ':'ลากการ์ดไปชี้ค้างที่แท็บ Structure อื่นเพื่อสลับผังแล้ววาง'}</span></div>`;
   let html = zb;
   if (selected === 'ALL' && !viewAll){
     const tot = DATA.reduce((a,s)=>a+overviewBUCount(s),0), act = DATA.reduce((a,s)=>a+structureActualCount(s),0);
@@ -1195,7 +1195,13 @@ function applyZoom(){
   const r = document.getElementById('zoomrange'), v = document.getElementById('zoomval'); if (r) r.value = Math.round(zoom.scale*100); if (v) v.textContent = zoom.mode==='manual'||zoom.mode==='100' ? Math.round(zoom.scale*100)+'%' : (viewAll ? 'อัตโนมัติ' : Math.round(zoom.scale*100)+'%');
   document.querySelectorAll('.zb').forEach(b => b.classList.toggle('on', b.dataset.zoom === zoom.mode));
 }
-document.getElementById('panel').addEventListener('click',e=>{const b=e.target.closest('[data-pan]');if(!b)return;document.querySelectorAll('#panel .zoomwrap').forEach(w=>w.scrollBy({left:Number(b.dataset.pan)*Math.max(240,w.clientWidth*.7),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));});
+// Drag only the chart background; employee cards retain their existing interactions.
+(()=>{const panel=document.getElementById('panel');let drag=null;
+panel.addEventListener('pointerdown',e=>{const w=e.target.closest('.zoomwrap');if(!w||e.pointerType!=='mouse'||e.button!==0||e.target.closest('button,a,input,select,textarea,.card,.scard,.col-head,.project-hc-card,.project-acting-card,[data-goto],[draggable="true"]'))return;if(w.scrollWidth<=w.clientWidth)return;drag={w,id:e.pointerId,x:e.clientX,left:w.scrollLeft};w.setPointerCapture(e.pointerId);w.classList.add('is-panning');e.preventDefault();});
+panel.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;drag.w.scrollLeft=drag.left-(e.clientX-drag.x);});
+const stop=e=>{if(!drag||drag.id!==e.pointerId)return;drag.w.classList.remove('is-panning');if(drag.w.hasPointerCapture(e.pointerId))drag.w.releasePointerCapture(e.pointerId);drag=null;};panel.addEventListener('pointerup',stop);panel.addEventListener('pointercancel',stop);panel.addEventListener('lostpointercapture',stop);
+})();
+
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(applyZoom, 120); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => applyZoom());
 const SPLIT_UNITS = {ESM1:true, MACU:true, CLOUD11:true};
