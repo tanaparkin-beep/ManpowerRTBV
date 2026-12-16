@@ -708,6 +708,8 @@ body{padding:28px clamp(20px,3vw,48px) 56px}.top{gap:24px;margin-bottom:24px}.ey
 .summary-project-link{color:inherit;font-weight:600;text-decoration:none;display:inline-block;padding:4px 0;border-bottom:1px solid transparent}.summary-project-link:hover,.summary-project-link:focus-visible{color:#0071E3;border-bottom-color:#0071E3;outline:none}
 .back-to-top{position:fixed;right:26px;bottom:26px;z-index:150;border:1px solid #D2D2D7;border-radius:999px;background:rgba(255,255,255,.96);color:#0062C4;padding:12px 18px;box-shadow:0 4px 20px rgba(0,0,0,.1);cursor:pointer;font:inherit}
 @media print{.back-to-top{display:none!important}}
+
+.zoomwrap{overscroll-behavior-x:contain;scrollbar-width:auto;scrollbar-color:#A1A1AA #F5F5F7}.zoomwrap:focus-visible{outline:2px solid #0071E3;outline-offset:2px}.zoomwrap::-webkit-scrollbar{height:12px}.zoomwrap::-webkit-scrollbar-thumb{background:#A1A1AA;border:3px solid #F5F5F7;border-radius:8px}.zoomwrap::-webkit-scrollbar-track{background:#F5F5F7}
 </style>
 <div class="gate" id="gate" hidden>
   <form class="gate-box" id="pwform" autocomplete="off">
@@ -1178,7 +1180,7 @@ function renderPanel(){
   }
 
   const zb = `<div class="zoombar"><span class="zl">ย่อ/ขยายผัง</span><button type="button" class="tbtn zb${zoom.mode==='fitw'?' on':''}" data-zoom="fitw">พอดีความกว้าง</button><button type="button" class="tbtn zb${zoom.mode==='fitall'?' on':''}" data-zoom="fitall">พอดีทั้งผัง</button><button type="button" class="tbtn zb${zoom.mode==='100'?' on':''}" data-zoom="100">100%</button><input type="range" id="zoomrange" min="25" max="100" step="1" value="${Math.round(zoom.scale*100)}" aria-label="ระดับย่อขยาย"><span class="zv" id="zoomval">${Math.round(zoom.scale*100)}%</span>
-    <span class="zsep"></span><button type="button" class="tbtn${viewAll?' on':''}" id="viewall">${viewAll?'✓ แสดงทุก Structure':'แสดงทุก Structure'}</button><span class="zhint">${viewAll?'ลากการ์ดข้าม Structure ได้ตรง ๆ':'ลากการ์ดไปชี้ค้างที่แท็บ Structure อื่นเพื่อสลับผังแล้ววาง'}</span></div>`;
+    <span class="zsep"></span><button type="button" class="tbtn" data-pan="-1" aria-label="เลื่อนผังไปทางซ้าย">← ซ้าย</button><button type="button" class="tbtn" data-pan="1" aria-label="เลื่อนผังไปทางขวา">ขวา →</button><span class="zsep"></span><button type="button" class="tbtn${viewAll?' on':''}" id="viewall">${viewAll?'✓ แสดงทุก Structure':'แสดงทุก Structure'}</button><span class="zhint">${viewAll?'ลากการ์ดข้าม Structure ได้ตรง ๆ':'ลากการ์ดไปชี้ค้างที่แท็บ Structure อื่นเพื่อสลับผังแล้ววาง'}</span></div>`;
   let html = zb;
   if (selected === 'ALL' && !viewAll){
     const tot = DATA.reduce((a,s)=>a+overviewBUCount(s),0), act = DATA.reduce((a,s)=>a+structureActualCount(s),0);
@@ -1251,6 +1253,8 @@ function drawOverviewConnectors(ch){
 function applyZoom(){
   document.querySelectorAll('.zoomwrap').forEach(wrap => {
     const ch = wrap.querySelector('.chart'); if (!ch) return;
+    const holder=wrap.querySelector('.chart-holder');
+    if(holder){holder.style.width='';holder.style.height='';holder.style.overflow='';}
     ch.style.transform = 'none'; wrap.style.height = 'auto';
     drawOverviewConnectors(ch);
     const cw = ch.scrollWidth, chh = ch.scrollHeight, pw = wrap.clientWidth;
@@ -1261,12 +1265,14 @@ function applyZoom(){
     s = Math.max(0.25, Math.min(1, s)); if (!viewAll) zoom.scale = s;
     ch.style.transformOrigin = 'top left';
     ch.style.transform = `translateX(${Math.max(0, (pw - cw*s)/2)}px) scale(${s})`;
-    wrap.style.height = (chh*s) + 'px';
-    wrap.style.overflowX = s < 1 ? 'hidden' : 'auto';
+    if(holder){holder.style.width=Math.max(pw,cw*s)+'px';holder.style.height=(chh*s)+'px';holder.style.overflow='hidden';}
+    wrap.style.height='auto';wrap.style.overflowX='auto';wrap.style.overflowY='hidden';
+    wrap.tabIndex=0;wrap.setAttribute('aria-label','ผังองค์กร เลื่อนซ้ายขวาด้วยปุ่มลูกศร');
   });
   const r = document.getElementById('zoomrange'), v = document.getElementById('zoomval'); if (r) r.value = Math.round(zoom.scale*100); if (v) v.textContent = zoom.mode==='manual'||zoom.mode==='100' ? Math.round(zoom.scale*100)+'%' : (viewAll ? 'อัตโนมัติ' : Math.round(zoom.scale*100)+'%');
   document.querySelectorAll('.zb').forEach(b => b.classList.toggle('on', b.dataset.zoom === zoom.mode));
 }
+document.getElementById('panel').addEventListener('click',e=>{const b=e.target.closest('[data-pan]');if(!b)return;document.querySelectorAll('#panel .zoomwrap').forEach(w=>w.scrollBy({left:Number(b.dataset.pan)*Math.max(240,w.clientWidth*.7),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));});
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(applyZoom, 120); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => applyZoom());
 const SPLIT_UNITS = {ESM1:true, MACU:true, CLOUD11:true};
