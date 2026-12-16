@@ -1152,7 +1152,7 @@ function drawOverviewConnectors(ch){
   if(ch.dataset.code!=='ALL')return;
   ch.querySelector(':scope > .overview-connectors')?.remove();
   // Center each parent over the visible child nodes, from the bottom up.
-  const centerNode=el=>el.matches('.col,.col-head,.scard,.project-acting-card,.project-hc-card,.card')?el:[...el.children].find(n=>n.matches('.col,.col-head,.scard,.project-acting-card,.project-hc-card,.card'));
+  const centerNode=el=>el.matches('.col,.col-head,.scard,.project-acting-card,.project-hc-card,.card')?el:el.matches('.project-stack')?el.querySelector(':scope > .branch > .col-head'):[...el.children].find(n=>n.matches('.col,.col-head,.scard,.project-acting-card,.project-hc-card,.card'));
   [...ch.querySelectorAll('.branch-row')].reverse().forEach(row=>{
     if(row.parentElement===ch||row.classList.contains('esm1-project-breakdown'))return;
     const host=row.parentElement,previous=[...host.children].slice(0,[...host.children].indexOf(row));
@@ -1169,7 +1169,7 @@ function drawOverviewConnectors(ch){
   const bounds=ch.getBoundingClientRect(),ns='http://www.w3.org/2000/svg';
   const svg=document.createElementNS(ns,'svg');svg.classList.add('overview-connectors');svg.setAttribute('width',ch.scrollWidth);svg.setAttribute('height',ch.scrollHeight);svg.setAttribute('aria-hidden','true');
   const point=n=>{const r=n.getBoundingClientRect();return {x:r.left+r.width/2-bounds.left,top:r.top-bounds.top,bottom:r.bottom-bounds.top};};
-  const mainNode=el=>el.matches('.col,.col-head,.scard,.project-acting-card,.project-hc-card,.card')?el:[...el.children].find(n=>n.matches('.col,.col-head,.scard,.project-acting-card,.project-hc-card,.card'));
+  const mainNode=el=>el.matches('.col,.col-head,.scard,.project-acting-card,.project-hc-card,.card')?el:el.matches('.project-stack')?el.querySelector(':scope > .branch > .col-head'):[...el.children].find(n=>n.matches('.col,.col-head,.scard,.project-acting-card,.project-hc-card,.card'));
   ch.querySelectorAll('.branch-row').forEach(row=>{
     const children=[...row.children].map(mainNode).filter(n=>n&&n.getBoundingClientRect().height);
     if(!children.length)return;
