@@ -1700,11 +1700,16 @@ function renderPositions(){
   const moneyCells = values => summaryMoney ? (values||[0,0,0]).slice(0,3).map(v=>`<td class="r mono salcol">${num(v)}</td>`).join('') : '';
   const moneyHeaders = summaryMoney ? ['เงิน PE','เงิน BU','เงิน Actual'].map(label=>`<th class="r salcol">${label}</th>`).join('') : '';
   const summaryProjectName = code => ({CTR:'Project Support',ESM2:'ESM2 GCC',MACU:'FM1 · MA CRA',FM1:'FM1 Toyota',CLOUD11:'FM2 · Cloud11',FORESTIA:'FM2 · Forestia',MQDC:'FM2 · MQDC Premium Care'}[code]||code);
-  const summaryProjects = DATA.map(project => {
-    const entries=Object.values(projectCounts[project.code]||{});
+  const headRole='Head of Facility Engineering & Operation';
+  const headEntry=projectCounts.CTR?.[headRole];
+  const headSlots=DATA.filter(st=>st.code==='CTR').flatMap(structCards).filter(c=>c.pos===headRole&&(!searching||matchesCurrentSearch(P(c))));
+  const headMoney=[0,headSlots.reduce((n,c)=>n+(P(c)?.sal_bu??c.sal_bu??0),0),headSlots.reduce((n,c)=>n+(displayedOccupant(c)?.sum||0),0)];
+  const headRow=headEntry&&['t','n','b','a'].some(k=>headEntry[k])?`<tr><td><a class="summary-project-link" data-project="CTR" href="#structure=CTR">Head of</a></td><td class="r mono">${headEntry.t||0}</td><td class="r mono">${headEntry.n||0}</td><td class="r mono">${showBU(headEntry.b||0)}</td><td class="r mono">${headEntry.a||0}</td>${moneyCells(headMoney)}</tr>`:'';
+  const summaryProjects = headRow+DATA.map(project => {
+    const entries=Object.entries(projectCounts[project.code]||{}).filter(([role])=>project.code!=='CTR'||role!==headRole).map(([,value])=>value);
     if(!entries.some(e=>e.t||e.n||e.b||e.a))return '';
     const sum=field=>entries.reduce((n,e)=>n+(e[field]||0),0);
-    return `<tr><td><a class="summary-project-link" data-project="${project.code}" href="#structure=${project.code}" aria-label="เปิดผัง ${esc(summaryProjectName(project.code))}">${esc(summaryProjectName(project.code))}</a></td><td class="r mono">${sum('t')}</td><td class="r mono">${sum('n')}</td><td class="r mono">${showBU(sum('b'))}</td><td class="r mono">${sum('a')}</td>${moneyCells(summaryMoney?.projects[project.code])}</tr>`;
+    return `<tr><td><a class="summary-project-link" data-project="${project.code}" href="#structure=${project.code}" aria-label="เปิดผัง ${esc(summaryProjectName(project.code))}">${esc(summaryProjectName(project.code))}</a></td><td class="r mono">${sum('t')}</td><td class="r mono">${sum('n')}</td><td class="r mono">${showBU(sum('b'))}</td><td class="r mono">${sum('a')}</td>${moneyCells(project.code==='CTR'&&summaryMoney?summaryMoney.projects.CTR.map((v,i)=>v-(headMoney[i]||0)):summaryMoney?.projects[project.code])}</tr>`;
   }).join('');
   const annualBudget=10542550.63;
   const budgetDifference = value => `${value>annualBudget?'เกิน':value<annualBudget?'ต่ำกว่า':'เท่ากับ'} ${Math.abs(value-annualBudget).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
