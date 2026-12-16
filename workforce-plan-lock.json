@@ -3972,8 +3972,8 @@
       "slots": [
         {
           "id": "FM1-CLOUD11-001",
-          "position": "รอระบุตำแหน่ง",
-          "unit": "/Cloud11"
+          "position": "Manager",
+          "unit": ""
         },
         {
           "id": "FM1-CLOUD11-002",
@@ -4281,7 +4281,7 @@
         "cards": [
           {
             "id": "FM1-CLOUD11-001",
-            "pos": "รอระบุตำแหน่ง"
+            "pos": "Manager"
           },
           {
             "id": "FM1-CLOUD11-002",
@@ -4679,5 +4679,5 @@
       "CTR"
     ]
   },
-  "sha256": "48bb1d0699ae14731849380d9d8b1316a2cd141ee00d15bfa5bcef90bc2cbd67"
+  "sha256": "952d2f67f58b68a54f9e6b33e6d209bec5cf5f6eea4e2b19ee8bec3c25bcaa29"
 }
