@@ -990,7 +990,7 @@ function chartAllHtml(){
     references:(group.references||[]).filter(r=>visibleRoles.has(r.position))});
   const ctr = DATA.find(s => s.code==='CTR');
   const head = ctr?.mgmt.find(m => m.pos==='Head of RTB');
-  const projectStructures = {IBL:['ESM3','ESM4'],BLE:['ESM5'],GCC:['ESM2'],'MA CU / Toyota':['FM1'],'MRTA Network':['ESM1'],ORL:['ESM6'],'Project Lotus':['ESM7'],Cloud11:['CLOUD11'],Forestia:['FORESTIA']};
+  const projectStructures = {IBL:['ESM3','ESM4'],BLE:['ESM5'],GCC:['ESM2'],'Toyota':['FM1'],'MA CU':['FM1'],'MRTA Network':['ESM1'],ORL:['ESM6'],'Project Lotus':['ESM7'],Cloud11:['CLOUD11'],Forestia:['FORESTIA']};
   const assigned = new Set([...Object.values(projectStructures).flat(),'ESM6','ESM7']);
   const structureBox = s => {
     const cards = structCards(s), a = cards.filter(displayedOccupant).length, hc = overviewBUCount(s), v = Math.max(0,hc - a);
@@ -1010,7 +1010,17 @@ function chartAllHtml(){
         <div class="col-stats"><span class="pill hc" title="กรอบ BU">HC ${hc}</span><span class="pill act"${a?'':' data-zero="1"'}>A ${a}</span><span class="pill vac"${v?'':' data-zero="1"'}>V ${v}</span></div></div>
       <div class="ustack">${units.join('')}</div>${projectBreakdown}</div>`;
   };
-  const projectChildren = label => (projectStructures[label]||[]).map(code=>structureBox(DATA.find(st=>st.code===code))).join('');
+  const projectChildren = label => {
+    if (label==='Toyota' || label==='MA CU') {
+      const s=DATA.find(st=>st.code==='FM1');
+      const col=s.cols.find(c=>c.name===(label==='Toyota'?'TOYOTATSUSHO':'MA CU'));
+      const slots=[...(label==='MA CU'?s.mgmt:[]),...(col?allCards(col):[])];
+      const a=slots.filter(displayedOccupant).length,hc=slots.length;
+      const mgr=label==='MA CU'?displayedOccupant(s.mgmt.find(c=>c.pos==='Manager')):null;
+      return `<div class="branch allcol" data-structure="FM1"><div class="scard" data-goto="FM1" tabindex="0" role="button"><div class="sc-m">${esc(mgr?.name||label)}</div><div class="sc-position">${mgr?'Manager':''}</div><div class="sc-n">FM1 · ${esc(label)}</div><div class="col-stats"><span class="pill hc">HC ${hc}</span><span class="pill act">A ${a}</span><span class="pill vac"${hc===a?' data-zero="1"':''}>V ${hc-a}</span></div></div></div>`;
+    }
+    return (projectStructures[label]||[]).map(code=>structureBox(DATA.find(st=>st.code===code))).join('');
+  };
   const projectBox = (label,tone) => {
     const children=projectChildren(label);
     return `<div class="branch"><div class="col-head civil-type-label project-label ${tone}"><div class="col-name">${esc(label)}</div></div>${children?`<div class="branch-row">${children}</div>`:label==='New Project'?`<div class="branch-row"><div class="branch allcol"><div class="scard empty-project-card" aria-label="New Project · ยังไม่มีข้อมูล"></div></div></div>`:''}</div>`;
@@ -1021,7 +1031,7 @@ function chartAllHtml(){
   html += `<div class="branch-row work-groups">${mainGroups.map((name,index)=>{
     const group = ctr?.cols.find(c=>c.name===name);
     const content = group ? colHtml({...overviewGroup(group),name:name==='Project Support & Special Project'?'Project Support & Special Project':name==='Facility Management'?'Facility Engineering':name},TONES[(index===0?0:2)%TONES.length]) : `<div class="col"><div class="col-head">${esc(name)}</div></div>`;
-    const children = name==='Facility Management' ? `<div class="branch-row facility-types"><div class="branch"><div class="col-head civil-type-label t-blue"><div class="col-name">Rapid Transit System Business</div></div><div class="branch-row work-projects">${['IBL','BLE','MRTA Network'].map(label=>projectBox(label,'t-blue')).join('')}</div></div><div class="branch"><div class="col-head civil-type-label t-brown"><div class="col-name">Building Services Business</div></div><div class="branch-row work-projects">${['GCC','MA CU / Toyota','Cloud11','Forestia'].map(label=>projectBox(label,'t-brown')).join('')}</div></div></div>` : '';
+    const children = name==='Facility Management' ? `<div class="branch-row facility-types"><div class="branch"><div class="col-head civil-type-label t-blue"><div class="col-name">Rapid Transit System Business</div></div><div class="branch-row work-projects">${['IBL','BLE','MRTA Network'].map(label=>projectBox(label,'t-blue')).join('')}</div></div><div class="branch"><div class="col-head civil-type-label t-brown"><div class="col-name">Building Services Business</div></div><div class="branch-row work-projects">${['GCC','Toyota','MA CU','Cloud11','Forestia'].map(label=>projectBox(label,'t-brown')).join('')}</div></div></div>` : '';
     const supportCards = name==='Project Support & Special Project' && group ? allCards(group).filter(c=>!visibleCard(c)) : [];
     const supportLeaderSlot = supportCards.find(c=>c.id==='CTR-003');
     const supportLeader = supportLeaderSlot ? displayedOccupant(supportLeaderSlot) : null;
