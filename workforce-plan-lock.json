@@ -3967,7 +3967,7 @@
     },
     {
       "code": "CLOUD11",
-      "headcount": 64,
+      "headcount": 61,
       "needPlan": null,
       "slots": [
         {
@@ -4274,25 +4274,10 @@
           "id": "FM1-CLOUD11-061",
           "position": "รอระบุตำแหน่ง",
           "unit": "/Cloud11"
-        },
-        {
-          "id": "FM1-CLOUD11-062",
-          "position": "รอระบุตำแหน่ง",
-          "unit": "/Cloud11"
-        },
-        {
-          "id": "FM1-CLOUD11-063",
-          "position": "รอระบุตำแหน่ง",
-          "unit": "/Cloud11"
-        },
-        {
-          "id": "FM1-CLOUD11-064",
-          "position": "รอระบุตำแหน่ง",
-          "unit": "/Cloud11"
         }
       ],
       "tor": {
-        "total": 64,
+        "total": 61,
         "cards": [
           {
             "id": "FM1-CLOUD11-001",
@@ -4537,25 +4522,13 @@
           {
             "id": "FM1-CLOUD11-061",
             "pos": "รอระบุตำแหน่ง"
-          },
-          {
-            "id": "FM1-CLOUD11-062",
-            "pos": "รอระบุตำแหน่ง"
-          },
-          {
-            "id": "FM1-CLOUD11-063",
-            "pos": "รอระบุตำแหน่ง"
-          },
-          {
-            "id": "FM1-CLOUD11-064",
-            "pos": "รอระบุตำแหน่ง"
           }
         ]
       }
     },
     {
       "code": "FORESTIA",
-      "headcount": 11,
+      "headcount": 14,
       "needPlan": null,
       "slots": [
         {
@@ -4612,10 +4585,25 @@
           "id": "FM1-FORESTIA-011",
           "position": "รอระบุตำแหน่ง",
           "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-012",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-013",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
+        },
+        {
+          "id": "FM1-FORESTIA-014",
+          "position": "รอระบุตำแหน่ง",
+          "unit": "/Forestia"
         }
       ],
       "tor": {
-        "total": 11,
+        "total": 14,
         "cards": [
           {
             "id": "FM1-FORESTIA-001",
@@ -4660,6 +4648,18 @@
           {
             "id": "FM1-FORESTIA-011",
             "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-012",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-013",
+            "pos": "รอระบุตำแหน่ง"
+          },
+          {
+            "id": "FM1-FORESTIA-014",
+            "pos": "รอระบุตำแหน่ง"
           }
         ]
       }
@@ -4679,5 +4679,5 @@
       "CTR"
     ]
   },
-  "sha256": "8ad3a3a21b3adcee0a14dc2965ab5b62c220d43b9950ec43cb4943fd9b6986db"
+  "sha256": "48bb1d0699ae14731849380d9d8b1316a2cd141ee00d15bfa5bcef90bc2cbd67"
 }
