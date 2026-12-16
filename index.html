@@ -710,6 +710,8 @@ body{padding:28px clamp(20px,3vw,48px) 56px}.top{gap:24px;margin-bottom:24px}.ey
 @media print{.back-to-top{display:none!important}}
 
 .zoomwrap{cursor:grab;overscroll-behavior-x:contain;scrollbar-width:auto;scrollbar-color:#A1A1AA #F5F5F7}.zoomwrap.is-panning,.zoomwrap.is-panning *{cursor:grabbing!important;user-select:none!important}.zoomwrap:focus-visible{outline:2px solid #0071E3;outline-offset:2px}.zoomwrap::-webkit-scrollbar{height:12px}.zoomwrap::-webkit-scrollbar-thumb{background:#A1A1AA;border:3px solid #F5F5F7;border-radius:8px}.zoomwrap::-webkit-scrollbar-track{background:#F5F5F7}
+
+.p-work-title{white-space:normal!important;overflow-wrap:anywhere;line-height:1.4!important;padding-right:4px}
 </style>
 <div class="gate" id="gate" hidden>
   <form class="gate-box" id="pwform" autocomplete="off">
@@ -813,7 +815,7 @@ function cmpLevel(tor, hr){
 const rank = r => { const i = ROLE_ORDER.indexOf(r); return i<0 ? 99 : i; };
 const num = n => Number(n).toLocaleString('en-US');
 const fmt = n => n==null ? '<span class="none">-</span>' : num(n);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s ?? '').replaceAll('Head of Facility Engineering & Operation','Head of').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uniq = a => a.filter((v,i)=>a.indexOf(v)===i);
 
 /* ---------- slot & people registry ---------- */
@@ -973,6 +975,7 @@ function originText(p){
   return `${st ? st.name : src.sc}${unit ? ' · '+unit : ''}${p.tor ? ' · '+p.tor : ''}`;
 }
 function fromLine(p){ const t = originText(p); return t ? `<div class="from" title="ย้ายมาจาก ${esc(t)}">↩ จาก ${esc(t)}</div>` : ''; }
+function workTitleHtml(title){return esc(title).replace('Document Control / Contract / Employee Evaluation','Document Control / Contract /<br>Employee Evaluation');}
 function personCard(p, slotPos, slotSal, id, big, here){
   const colorPos = SLOTS[id]?.pos || slotPos;
   const centralBU = SLOTS[id]?.sc==='CTR';
@@ -980,7 +983,7 @@ function personCard(p, slotPos, slotSal, id, big, here){
   const mis = p.hr && colorPos && p.hr !== colorPos;
   return `<div class="card dropcard${big?' big':''}" draggable="${!salaryScenario}" data-key="${p.key}" style="--c:${rc(colorPos||p.tor)};border-left-color:var(--c)" tabindex="0" title="ลากเพื่อย้าย · วางการ์ดอื่นทับเพื่อสลับ">
     ${(p.band||p.pms25!=null)?`<span class="tags">${p.band?`<span class="bandtag" data-b="${p.band}" title="Band ${p.band}">${p.band}</span>`:''}${p.pms25!=null?`<span class="pmstag" data-s="${p.pms25}" title="PMS 2025 = ${p.pms25}">PMS ${p.pms25}</span>`:''}</span>`:''}
-    ${p.workTitle ? `<div class="p-work-title">${esc(p.workTitle)}</div>` : ''}
+    ${p.workTitle ? `<div class="p-work-title">${workTitleHtml(p.workTitle)}</div>` : ''}
     <div class="p-name">${esc(p.name)}${p.emp?`<span class="p-id">${esc(p.emp)}</span>`:''}<span class="slot">${id}</span></div>
     <div class="p-hdr"><span>${centralBU?'BU':'PE'}</span><span>Actual</span></div>
     <div class="p-role"><span class="torp">${esc(slotPos||p.tor||'-')}</span><span class="hrp${mis?' mis':''}" style="color:${rc(p.hr)}" title="${mis?'ตำแหน่ง Actual ไม่ตรง PE':'ตำแหน่ง Actual'}">${mis?'≠ ':''}${esc(p.hr||'-')}</span></div>
@@ -994,7 +997,7 @@ function hireLine(p){
 }
 function qualBadges(p){
   if (!p.q) return '<div class="qb none">ไม่มีข้อมูลคุณสมบัติ</div>';
-  return `<div class="qb"><span class="${p.q.gcc?'on g':''}" title="GCC${p.q.gcc?' · '+esc(p.q.gcc):''}">GCC</span><span class="${p.q.ma?'on m':''}" title="MA MRT${p.q.ma?' · '+esc(p.q.ma):''}">MA</span><span class="${p.q.cm?'on c':''}" title="Construction MRT${p.q.cm?' · '+esc(p.q.cm):''}">CM</span></div>`;
+  return `<div class="qb"><span class="${p.q.gcc?'on g':''}" title="GCC${p.q.gcc?' · '+esc(p.q.gcc):''}">GCC</span><span class="${p.q.ma?'on m':''}" title="MA MRT${p.q.ma?' · '+esc(p.q.ma):''}">MA</span><span class="${p.q.cm?'on c':''}" title="Construction MRT${p.q.cm?' · '+esc(p.q.cm):''}">C</span></div>`;
 }
 function card(c, big){
   const p = P(c);
@@ -1158,7 +1161,7 @@ function chartAllHtml(){
     const supportLeaderSlot = supportCards.find(c=>c.id==='CTR-003');
     const supportLeader = supportLeaderSlot ? displayedOccupant(supportLeaderSlot) : null;
     const supportActive = supportCards.filter(displayedOccupant).length;
-    const supportChildren = name==='Project Support' ? `<div class="branch-row support-project-types"><div class="branch"><div class="col-head civil-type-label t-blue"><div class="col-name">Special Project</div></div><div class="branch-row special-projects">${projectBox('ORL','t-blue')}${projectBox('Project Lotus','t-blue')}</div></div><div class="branch"><div class="col-head civil-type-label t-brown"><div class="col-name">Project Support</div></div><div class="branch-row"><div class="branch project-support-branch"><div class="project-acting-card project-pmo-card"><div class="project-manager-name">${esc(supportLeader?.name||'Vacant')}</div><div class="sc-position">Act.PMO</div><div class="sc-n p-work-title">Plan Work,Financial</div><div class="col-stats"><span class="pill hc">HC ${supportCards.length}</span><span class="pill act">A ${supportActive}</span><span class="pill vac"${supportCards.length===supportActive?' data-zero="1"':''}>V ${supportCards.length-supportActive}</span></div></div><div class="project-support-staff">${occupiedFirst(supportCards.filter(c=>c.id!==supportLeaderSlot?.id)).map(c=>{const person=displayedOccupant(c);return `<div class="scard support-overview-card${person?'':' overview-vacant'}"><div class="sc-m">${esc(person?.name||'Vacant')}</div><div class="sc-position">${esc(c.torLabel||c.pos)}</div><div class="sc-n p-work-title">${esc(person?.workTitle||c.workTitle||'')}</div></div>`;}).join('')}</div></div></div></div></div>` : '';
+    const supportChildren = name==='Project Support' ? `<div class="branch-row support-project-types"><div class="branch"><div class="col-head civil-type-label t-blue"><div class="col-name">Special Project</div></div><div class="branch-row special-projects">${projectBox('ORL','t-blue')}${projectBox('Project Lotus','t-blue')}</div></div><div class="branch"><div class="col-head civil-type-label t-brown"><div class="col-name">Project Support</div></div><div class="branch-row"><div class="branch project-support-branch"><div class="project-acting-card project-pmo-card"><div class="project-manager-name">${esc(supportLeader?.name||'Vacant')}</div><div class="sc-position">Act.PMO</div><div class="sc-n p-work-title">Plan Work,Financial</div><div class="col-stats"><span class="pill hc">HC ${supportCards.length}</span><span class="pill act">A ${supportActive}</span><span class="pill vac"${supportCards.length===supportActive?' data-zero="1"':''}>V ${supportCards.length-supportActive}</span></div></div><div class="project-support-staff">${occupiedFirst(supportCards.filter(c=>c.id!==supportLeaderSlot?.id)).map(c=>{const person=displayedOccupant(c);return `<div class="scard support-overview-card${person?'':' overview-vacant'}"><div class="sc-m">${esc(person?.name||'Vacant')}</div><div class="sc-position">${esc(c.torLabel||c.pos)}</div><div class="sc-n p-work-title">${workTitleHtml(person?.workTitle||c.workTitle||'')}</div></div>`;}).join('')}</div></div></div></div></div>` : '';
     return `<div class="branch work-group">${content}${children}${supportChildren}</div>`;
   }).join('')}</div>`;
   html += DATA.some(s=>!assigned.has(s.code) && !['CTR','PCS'].includes(s.code)) ? `<div class="h2sub structure-pending">Structure ปัจจุบัน · ยังไม่ได้จัดเข้ากลุ่มงาน</div><div class="branch-row">` : `<div class="branch-row" hidden>`;
@@ -1505,7 +1508,7 @@ function renderQual(){
       <g class="venn-region${sel('combo','011')}" data-combo="011" role="button" tabindex="0" aria-label="MA + CM" aria-pressed="${qualFilter?.kind==='combo'&&qualFilter.key==='011'}"><rect x="202" y="177" width="72" height="36" rx="7" fill="transparent"/><text x="${cx2+8}" y="${cy2+64}">${combo['011']||0}</text><text x="${cx2+8}" y="${cy2+80}" class="vl">MA + CM</text></g>
       <g class="venn-region${sel('combo','111')}" data-combo="111" role="button" tabindex="0" aria-label="ครบทั้ง 3" aria-pressed="${qualFilter?.kind==='combo'&&qualFilter.key==='111'}"><rect x="164" y="132" width="72" height="41" rx="7" fill="transparent"/><text x="200" y="150" class="big">${combo['111']||0}</text><text x="200" y="166" class="vl">ครบทั้ง 3</text></g>
     </g></svg>`;
-  const rows = Object.keys(COMBO_LABEL).sort((a,b)=>(combo[b]||0)-(combo[a]||0)).map(k => `<button type="button" class="qrow${sel('combo',k)}" data-combo="${k}"><span class="qdots"><i class="${k[0]==='1'?'on g':''}">GCC</i><i class="${k[1]==='1'?'on m':''}">MA</i><i class="${k[2]==='1'?'on c':''}">CM</i></span><span>${COMBO_LABEL[k]}</span><b>${combo[k]||0}</b><span class="qp">${pct(combo[k]||0)}%</span></button>`).join('');
+  const rows = Object.keys(COMBO_LABEL).sort((a,b)=>(combo[b]||0)-(combo[a]||0)).map(k => `<button type="button" class="qrow${sel('combo',k)}" data-combo="${k}"><span class="qdots"><i class="${k[0]==='1'?'on g':''}">GCC</i><i class="${k[1]==='1'?'on m':''}">MA</i><i class="${k[2]==='1'?'on c':''}">C</i></span><span>${COMBO_LABEL[k]}</span><b>${combo[k]||0}</b><span class="qp">${pct(combo[k]||0)}%</span></button>`).join('');
   // filtered list
   let list = all;
   if (qualFilter?.kind==='set') list = all.filter(x => x.p.q[qualFilter.key]);
