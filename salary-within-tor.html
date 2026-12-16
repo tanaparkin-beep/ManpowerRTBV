@@ -1032,8 +1032,9 @@ function chartAllHtml(){
   const head = ctr?.mgmt.find(m => m.pos==='Head of RTB');
   const projectStructures = {IBL:['ESM3','ESM4'],BLE:['ESM5'],GCC:['ESM2'],'Toyota':['FM1'],'MA CU':['MACU'],'MRTA Network':['ESM1'],ORL:['ESM6'],'Project Lotus':['ESM7'],Cloud11:['CLOUD11'],Forestia:['FORESTIA'],'MQDC Premium Care':['MQDC']};
   const assigned = new Set([...Object.values(projectStructures).flat(),'ESM6','ESM7']);
-  const structureBox = s => {
-    const cards = structCards(s), a = cards.filter(displayedOccupant).length, hc = overviewBUCount(s), v = Math.max(0,hc - a);
+  const structureBox = (s, groupCodes=null) => {
+    const groupData=groupCodes?groupCodes.map(code=>DATA.find(st=>st.code===code)):[s];
+    const cards = groupData.flatMap(structCards), a = cards.filter(displayedOccupant).length, hc = groupData.reduce((n,st)=>n+overviewBUCount(st),0), v = Math.max(0,hc - a);
     const mgrSlot = s.mgmt.find(m => (m.pos==='Manager' || m.pos==='Act.Manager')); const mgr = mgrSlot ? P(mgrSlot) : s.managerReference || null;
     const others = s.mgmt.filter(m => visibleCard(m) && m.pos!=='Manager' && m.pos!=='Act.Manager' && m.pos!=='Head of RTB');
     const units = [];
@@ -1057,7 +1058,12 @@ function chartAllHtml(){
     const children=projectChildren(label);
     return `<div class="branch"><div class="col-head civil-type-label project-label ${tone}"><div class="col-name">${esc(label)}</div></div>${children?`<div class="branch-row">${children}</div>`:label==='New Project'?`<div class="branch-row"><div class="branch allcol"><div class="scard empty-project-card" aria-label="New Project · ยังไม่มีข้อมูล"></div></div></div>`:''}</div>`;
   };
-  const projectStack = labels => `<div class="branch project-stack">${labels.map(label=>projectBox(label,'t-brown')).join('')}</div>`;
+  const projectStack = labels => {
+    const codes=labels.map(label=>projectStructures[label][0]), leader=DATA.find(st=>st.code===codes[0]);
+    const units=`<div class="branch-row esm1-project-breakdown">${labels.map((label,i)=>{const st=DATA.find(s=>s.code===codes[i]),hc=overviewBUCount(st),a=structCards(st).filter(displayedOccupant).length;return `<div class="branch"><div class="project-hc-card" data-goto="${st.code}" tabindex="0" role="button"><div class="project-hc-name">${esc(label)}</div><div class="col-stats"><span class="pill hc">HC ${hc}</span><span class="pill act">A ${a}</span><span class="pill vac"${hc===a?' data-zero="1"':''}>V ${hc-a}</span></div></div></div>`;}).join('')}</div>`;
+    const manager=structureBox(leader,codes);
+    return `<div class="branch"><div class="col-head civil-type-label project-label t-brown"><div class="col-name">&nbsp;</div></div><div class="branch-row">${manager.slice(0,-6)}${units}</div></div></div>`;
+  };
   let html = `<div class="chart" data-code="ALL">`;
   if (head) html += `<div class="tier">${card(head, true)}</div>`;
   const mainGroups = ['Facility Management','Project Support & Special Project'];
