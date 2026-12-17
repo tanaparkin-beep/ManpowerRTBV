@@ -1225,7 +1225,7 @@ function chartAllHtml(){
     {name:'Project Special',tone:'t-blue',codes:['ESM6','ESM7'],body:`<div class="branch-row work-projects">${projectBox('ORL','t-blue')}${projectBox('Project Lotus','t-blue')}</div>`},
     {name:'Project Support',tone:'t-brown',codes:[],body:supportBody}
   ];
-  html+=`<div class="branch-row work-groups">${[...businessGroups].sort((a,b)=>['Project Support','Rapid Transit System Business','Building Services Business','Project Special'].indexOf(a.name)-['Project Support','Rapid Transit System Business','Building Services Business','Project Special'].indexOf(b.name)).map(g=>{
+  html+=`<div class="branch-row work-groups">${[...businessGroups].sort((a,b)=>['Rapid Transit System Business','Building Services Business','Project Special','Project Support'].indexOf(a.name)-['Rapid Transit System Business','Building Services Business','Project Special','Project Support'].indexOf(b.name)).map(g=>{
     const structs=g.codes.map(code=>DATA.find(st=>st.code===code));
     const hc=g.name==='Project Support'?supportCards.length:structs.reduce((n,st)=>n+overviewBUCount(st),0);
     const a=g.name==='Project Support'?supportActive:structs.reduce((n,st)=>n+structureActualCount(st),0);
