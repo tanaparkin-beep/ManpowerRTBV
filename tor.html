@@ -1122,7 +1122,7 @@ function chartAllHtml(){
   };
   const projectBox = (label,tone) => {
     const children=projectChildren(label);
-    return `<div class="branch"><div class="col-head civil-type-label project-label ${tone}"><div class="col-name">${esc(({GCC:'FM2 · GCC',ORL:'SP1 · ORL','Project Lotus':'SP2 · Civil Project'})[label]||label)}</div></div>${children?`<div class="branch-row">${children}</div>`:label==='New Project'?`<div class="branch-row"><div class="branch allcol"><div class="scard empty-project-card" aria-label="New Project · ยังไม่มีข้อมูล"></div></div></div>`:''}</div>`;
+    return `<div class="branch"><div class="col-head civil-type-label project-label ${tone}"><div class="col-name">${esc(({GCC:'FM2',ORL:'SP1','Project Lotus':'SP2'})[label]||label)}</div></div>${children?`<div class="branch-row">${children}</div>`:label==='New Project'?`<div class="branch-row"><div class="branch allcol"><div class="scard empty-project-card" aria-label="New Project · ยังไม่มีข้อมูล"></div></div></div>`:''}</div>`;
   };
   const projectStack = labels => {
     const codes=labels.map(label=>projectStructures[label][0]), leader=DATA.find(st=>st.code===codes[0]);
