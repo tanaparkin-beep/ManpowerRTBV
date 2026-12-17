@@ -732,6 +732,16 @@ body{padding:28px clamp(20px,3vw,48px) 56px}.top{gap:24px;margin-bottom:24px}.ey
 .chart[data-code="ALL"] .project-hc-card{gap:14px}.chart[data-code="ALL"] .project-hc-card .manager-cost-center{text-align:center;margin:0}
 
 .chart[data-code="ALL"] .allcol{flex:0 0 var(--overview-card-width);width:var(--overview-card-width);min-width:var(--overview-card-width)}
+
+.chart[data-code="ALL"]{--overview-card-width:280px;--overview-card-height:220px}
+.chart[data-code="ALL"] .scard{padding:18px;gap:6px}
+.chart[data-code="ALL"] .scard>.sc-m{min-height:0;line-height:1.4}
+.chart[data-code="ALL"] .scard>.sc-position{margin:0;line-height:1.4}
+.chart[data-code="ALL"] .scard>.manager-cost-center{margin:0 0 2px}
+.manager-cost-center{margin:4px 0 8px}
+.manager-cost-center .cost-center-code{display:block;white-space:nowrap;overflow-wrap:normal;word-break:normal;font-size:16px!important;line-height:1.4}
+.chart[data-code="ALL"] .project-hc-card{height:160px;min-height:160px;max-height:160px;padding:18px;gap:18px}
+.chart[data-code="ALL"] .project-acting-card.project-pmo-card{padding:18px;gap:6px}
 </style>
 <div class="gate" id="gate" hidden>
   <form class="gate-box" id="pwform" autocomplete="off">
@@ -996,8 +1006,8 @@ function originText(p){
 }
 function fromLine(p){ const t = originText(p); return t ? `<div class="from" title="ย้ายมาจาก ${esc(t)}">↩ จาก ${esc(t)}</div>` : ''; }
 function workTitleHtml(title){return esc(title).replace('Document Control / Contract / Employee Evaluation','Document Control / Contract /<br>Employee Evaluation');}
-function structureCostCenter(sc){const st=DATA.find(s=>s.code===sc);if(!st)return 'รอระบุ';const known={CTR:'03A01AE000',ESM3:'03A01AEA00',ESM4:'03A01AEG00',ESM7:'03A01AEK00',CLOUD11:'03A01ACC01',FORESTIA:'03A01ACC01',MQDC:'03TSS32600'};if(st.costCenter||known[sc])return st.costCenter||known[sc];const codes=[...new Set(st.cols.map(c=>c.costCenter).filter(Boolean))];return codes.length?codes.join(' / '):'รอระบุ';}
-function costCenterLine(sc){return `<div class="manager-cost-center"><span class="cost-center-label">Cost Center</span><span class="cost-center-code">${structureCostCenter(sc).split(" / ").map(code=>esc(code)).join("<br>")}</span></div>`;}
+function structureCostCenter(sc){const st=DATA.find(s=>s.code===sc);if(!st)return 'รอระบุ';const known={MACU:'03TSS32700',CTR:'03A01AE000',ESM3:'03A01AEA00',ESM4:'03A01AEG00',ESM7:'03A01AEK00',CLOUD11:'03A01ACC01',FORESTIA:'03A01ACC01',MQDC:'03TSS32600'};if(st.costCenter||known[sc])return st.costCenter||known[sc];const codes=[...new Set(st.cols.map(c=>c.costCenter).filter(Boolean))];return codes.length?codes.join(' / '):'รอระบุ';}
+function costCenterLine(sc){return `<div class="manager-cost-center"><span class="cost-center-code">${esc(structureCostCenter(sc))}</span></div>`;}
 function personCard(p, slotPos, slotSal, id, big, here){
   const colorPos = SLOTS[id]?.pos || slotPos;
   const centralBU = SLOTS[id]?.sc==='CTR';
@@ -1007,9 +1017,9 @@ function personCard(p, slotPos, slotSal, id, big, here){
     ${(p.band||p.pms25!=null)?`<span class="tags">${p.band?`<span class="bandtag" data-b="${p.band}" title="Band ${p.band}">${p.band}</span>`:''}${p.pms25!=null?`<span class="pmstag" data-s="${p.pms25}" title="PMS 2025 = ${p.pms25}">PMS ${p.pms25}</span>`:''}</span>`:''}
     ${p.workTitle ? `<div class="p-work-title">${workTitleHtml(p.workTitle)}</div>` : ''}
     <div class="p-name">${esc(p.name)}${p.emp?`<span class="p-id">${esc(p.emp)}</span>`:''}<span class="slot">${id}</span></div>
-    ${['Manager','Act.Manager','Head of Facility Engineering & Operation'].includes(slotPos)?costCenterLine(SLOTS[id]?.sc):''}
+    
     <div class="p-hdr"><span>${centralBU?'BU':'PE'}</span><span>Actual</span></div>
-    <div class="p-role"><span class="torp">${esc(slotPos||p.tor||'-')}</span><span class="hrp${mis?' mis':''}" style="color:${rc(p.hr)}" title="${mis?'ตำแหน่ง Actual ไม่ตรง PE':'ตำแหน่ง Actual'}">${mis?'≠ ':''}${esc(p.hr||'-')}</span></div>
+    <div class="p-role"><span class="torp">${esc(slotPos||p.tor||'-')}</span><span class="hrp${mis?' mis':''}" style="color:${rc(p.hr)}" title="${mis?'ตำแหน่ง Actual ไม่ตรง PE':'ตำแหน่ง Actual'}">${mis?'≠ ':''}${esc(p.hr||'-')}</span></div>${['Manager','Act.Manager','Head of Facility Engineering & Operation'].includes(slotPos)?costCenterLine(SLOTS[id]?.sc):''}
     <div class="p-sal"><span class="tor">${fmt(displayPESalary)}</span><span class="act${salCls(p, displayPESalary)}">${fmt(p.sum)}</span></div>
     ${extras(p)}${qualBadges(p)}${here==='POOL' ? fromLine(p) : ''}${movedNote(p, here) || '<div class="moved"></div>'}</div>`;
 }
@@ -1063,7 +1073,7 @@ function colHtml(col, tone, opts={}){
     ).join('') + `</div>`;
   }
   const wide = col.subs.length > 1 || col.heads.some(h => h.cards.length > 1);
-  const references = (col.references||[]).map(ref => { const p = Object.values(PEOPLE).find(p=>p.emp===ref.emp); const id = salaryScenario && !torView && p ? whereIs(p.key) : null; const reason = id && SLOTS[id] ? salaryScenarioReason(p, SLOTS[id].sal) : ''; return `<div class="col-body"><div class="card"><div class="p-name">${esc(reason || p?.name || ref.name)}</div>${costCenterLine(ref.sourceStructure||'CTR')}<div>${esc(ref.position||p?.hr||'Manager')}</div>${['FM1','CTR'].includes(ref.sourceStructure)?'':`<div class="h2sub">${esc(ref.duty||'ปฏิบัติหน้าที่ Facility')} · ไม่นับ Head Count</div><div class="h2sub">อัตราหลัก: ${esc(ref.sourceStructure)}</div>`}</div></div>`; }).join('');
+  const references = (col.references||[]).map(ref => { const p = Object.values(PEOPLE).find(p=>p.emp===ref.emp); const id = salaryScenario && !torView && p ? whereIs(p.key) : null; const reason = id && SLOTS[id] ? salaryScenarioReason(p, SLOTS[id].sal) : ''; return `<div class="col-body"><div class="card"><div class="p-name">${esc(reason || p?.name || ref.name)}</div><div>${esc(ref.position||p?.hr||'Manager')}</div>${costCenterLine(ref.sourceStructure||'CTR')}${['FM1','CTR'].includes(ref.sourceStructure)?'':`<div class="h2sub">${esc(ref.duty||'ปฏิบัติหน้าที่ Facility')} · ไม่นับ Head Count</div><div class="h2sub">อัตราหลัก: ${esc(ref.sourceStructure)}</div>`}</div></div>`; }).join('');
   const rendered = `<div class="col${wide?' wide':''}"><div class="col-head ${tone}"><div class="col-name">${esc(col.name)}</div>${opts.en?`<div class="col-en">${esc(opts.en)}</div>`:''}${pills(allCards(col))}</div>${col.headsAbove?'':heads}${col.references?.some(r=>r.above)?'':references}${col.bodyBelowSubs?'':body}${subs}${col.bodyBelowSubs?body:''}</div>`;
   return col.headsAbove ? `<div class="branch"><div class="branch-head">${heads}${col.references?.some(r=>r.above)?references:''}</div><div class="vline"></div>${rendered}</div>` : rendered;
 }
@@ -1158,8 +1168,7 @@ function chartAllHtml(){
     const projectBreakdown = projectUnits.length ? `<div class="branch-row esm1-project-breakdown">${projectUnits.map(([name,sourceName])=>{const column=s.cols.find(c=>c.name===sourceName);const slots=column?allCards(column):[];const actual=slots.filter(displayedOccupant).length;const hc=slots.length;return `<div class="branch"><div class="project-hc-card"><div class="project-hc-name">${esc(name)}</div><div class="col-stats"><span class="pill hc">HC ${hc}</span><span class="pill act">A ${actual}</span><span class="pill vac"${hc===actual?' data-zero="1"':''}>V ${hc-actual}</span></div></div></div>`;}).join('')}</div>` : '';
     return `<div class="branch allcol" data-structure="${s.code}"><div class="scard${!mgr&&s.code!=='CTR'?' overview-vacant':''}" data-goto="${s.code}" title="เปิดผัง ${esc(s.name)}" tabindex="0" role="button">
         <div class="sc-m">${(mgrSlot || s.managerReference) ? (mgrReason ? esc(mgrReason) : mgr ? `<span class="dot" style="background:${rc('Manager')}"></span>${esc(mgr.name)}` : `<span class="dot" style="background:var(--vacant)"></span><span style="color:var(--vacant)">Manager · ว่าง</span>`) : (s.code==='CTR' ? 'ขึ้นตรง Head of Facility Engineering & Operation' : ['CLOUD11','FORESTIA','MQDC'].includes(s.code) ? 'Vacant' : '—')}</div>
-        ${costCenterLine(s.code)}
-        <div class="sc-position">${esc(s.code==='ESM6'?'Act.Manager':s.managerReference?.position||mgrSlot?.pos||(['CLOUD11','FORESTIA','MQDC'].includes(s.code)?'Manager':'—'))}</div><div class="sc-n">${esc(groupCodes?(s.code==='MACU'?'FM1 · MA CRA / Toyota':s.code==='CLOUD11'?'FM2 · Cloud11 / Forestia / MQDC':s.name):s.name)}</div>
+        <div class="sc-position">${esc(s.code==='ESM6'?'Act.Manager':s.managerReference?.position||mgrSlot?.pos||(['CLOUD11','FORESTIA','MQDC'].includes(s.code)?'Manager':'—'))}</div>${costCenterLine(s.code)}<div class="sc-n">${esc(groupCodes?(s.code==='MACU'?'FM1 · MA CRA / Toyota':s.code==='CLOUD11'?'FM2 · Cloud11 / Forestia / MQDC':s.name):s.name)}</div>
         
         <div class="col-stats"><span class="pill hc" title="กรอบ BU">HC ${hc}</span><span class="pill act"${a?'':' data-zero="1"'}>A ${a}</span><span class="pill vac"${v?'':' data-zero="1"'}>${a>hc?'เกิน '+(a-hc):'V '+v}</span></div></div>
       <div class="ustack">${units.join('')}</div>${projectBreakdown}</div>`;
@@ -1173,7 +1182,7 @@ function chartAllHtml(){
   };
   const projectStack = labels => {
     const codes=labels.map(label=>projectStructures[label][0]), leader=DATA.find(st=>st.code===codes[0]);
-    const units=`<div class="branch-row esm1-project-breakdown">${labels.map((label,i)=>{const st=DATA.find(s=>s.code===codes[i]),hc=overviewBUCount(st),a=structureActualCount(st);return `<div class="branch"><div class="project-hc-card" data-goto="${st.code}" tabindex="0" role="button"><div class="project-hc-name">${esc(label)}</div>${costCenterLine(st.code)}<div class="col-stats"><span class="pill hc">HC ${hc}</span><span class="pill act">A ${a}</span><span class="pill vac"${hc===a?' data-zero="1"':''}>${hc>=a?'V '+(hc-a):'เกิน '+(a-hc)}</span></div></div></div>`;}).join('')}</div>`;
+    const units=`<div class="branch-row esm1-project-breakdown">${labels.map((label,i)=>{const st=DATA.find(s=>s.code===codes[i]),hc=overviewBUCount(st),a=structureActualCount(st);return `<div class="branch"><div class="project-hc-card" data-goto="${st.code}" tabindex="0" role="button"><div class="project-hc-name">${esc(label)}</div><div class="col-stats"><span class="pill hc">HC ${hc}</span><span class="pill act">A ${a}</span><span class="pill vac"${hc===a?' data-zero="1"':''}>${hc>=a?'V '+(hc-a):'เกิน '+(a-hc)}</span></div></div></div>`;}).join('')}</div>`;
     const manager=structureBox(leader,codes);
     return `<div class="branch"><div class="col-head civil-type-label project-label t-brown"><div class="col-name">${leader.code==='MACU'?'FM1':'FM2'}</div></div><div class="branch-row">${manager.slice(0,-6)}${units}</div></div></div>`;
   };
@@ -1193,7 +1202,7 @@ function chartAllHtml(){
     const supportLeaderSlot = supportCards.find(c=>c.id==='CTR-003');
     const supportLeader = supportLeaderSlot ? displayedOccupant(supportLeaderSlot) : null;
     const supportActive = supportCards.filter(displayedOccupant).length;
-    const supportChildren = name==='Project Support' ? `<div class="branch-row support-project-types"><div class="branch"><div class="col-head civil-type-label t-blue"><div class="col-name">Special Project</div></div><div class="branch-row special-projects">${projectBox('ORL','t-blue')}${projectBox('Project Lotus','t-blue')}</div></div><div class="branch"><div class="col-head civil-type-label t-brown"><div class="col-name">Project Support</div></div><div class="branch-row"><div class="branch project-support-branch"><div class="project-acting-card project-pmo-card"><div class="project-manager-name">${esc(supportLeader?.name||'Vacant')}</div>${costCenterLine('CTR')}<div class="sc-position">Act.PMO</div><div class="sc-n p-work-title">Plan Work,Financial</div><div class="col-stats"><span class="pill hc">HC ${supportCards.length}</span><span class="pill act">A ${supportActive}</span><span class="pill vac"${supportCards.length===supportActive?' data-zero="1"':''}>V ${supportCards.length-supportActive}</span></div></div><div class="project-support-staff">${occupiedFirst(supportCards.filter(c=>c.id!==supportLeaderSlot?.id)).map(c=>{const person=displayedOccupant(c);return `<div class="scard support-overview-card${person?'':' overview-vacant'}"><div class="sc-m">${esc(person?.name||'Vacant')}</div><div class="sc-position">${esc(c.torLabel||c.pos)}</div><div class="sc-n p-work-title">${workTitleHtml(person?.workTitle||c.workTitle||'')}</div></div>`;}).join('')}</div></div></div></div></div>` : '';
+    const supportChildren = name==='Project Support' ? `<div class="branch-row support-project-types"><div class="branch"><div class="col-head civil-type-label t-blue"><div class="col-name">Special Project</div></div><div class="branch-row special-projects">${projectBox('ORL','t-blue')}${projectBox('Project Lotus','t-blue')}</div></div><div class="branch"><div class="col-head civil-type-label t-brown"><div class="col-name">Project Support</div></div><div class="branch-row"><div class="branch project-support-branch"><div class="project-acting-card project-pmo-card"><div class="project-manager-name">${esc(supportLeader?.name||'Vacant')}</div><div class="sc-position">Act.PMO</div>${costCenterLine('CTR')}<div class="sc-n p-work-title">Plan Work,Financial</div><div class="col-stats"><span class="pill hc">HC ${supportCards.length}</span><span class="pill act">A ${supportActive}</span><span class="pill vac"${supportCards.length===supportActive?' data-zero="1"':''}>V ${supportCards.length-supportActive}</span></div></div><div class="project-support-staff">${occupiedFirst(supportCards.filter(c=>c.id!==supportLeaderSlot?.id)).map(c=>{const person=displayedOccupant(c);return `<div class="scard support-overview-card${person?'':' overview-vacant'}"><div class="sc-m">${esc(person?.name||'Vacant')}</div><div class="sc-position">${esc(c.torLabel||c.pos)}</div><div class="sc-n p-work-title">${workTitleHtml(person?.workTitle||c.workTitle||'')}</div></div>`;}).join('')}</div></div></div></div></div>` : '';
     return `<div class="branch work-group">${content}${children}${supportChildren}</div>`;
   }).join('')}</div>`;
   html += DATA.some(s=>!assigned.has(s.code) && !['CTR','PCS'].includes(s.code)) ? `<div class="h2sub structure-pending">Structure ปัจจุบัน · ยังไม่ได้จัดเข้ากลุ่มงาน</div><div class="branch-row">` : `<div class="branch-row" hidden>`;
