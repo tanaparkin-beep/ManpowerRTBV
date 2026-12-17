@@ -803,7 +803,7 @@ const ROLE_COLOR = {
   'Technician':'#0D9488'
 };
 const ROLE_ORDER = ['Head of Facility Engineering & Operation','Technical Advisor','Assistant Director','Act.Associate Director','Act.Manager','Manager','Assistant Manager','Engineering Specialist','Sr.Engineer','PMO','Engineer','Project Coordinator','Safety Officer','Sr.Officer','IT Officer','Officer','Sr.Clerk','Sr.Technician','Technician'];
-const rc = r => ROLE_COLOR[r] || '#8C9A96';
+const rc = r => /^(?:act\.?\s*)?(?:manager|pmo)$/i.test(String(r||'').trim()) ? ROLE_COLOR.Manager : ROLE_COLOR[r] || '#8C9A96';
 const LEVEL = {'Manager':1,'Engineering Specialist':2,'Sr.Engineer':3,'Engineer':4,'Sr.Technician':5,'Technician':7};
 const LEVEL_OFF = {'Sr.Officer':1,'Officer':2};
 function cmpLevel(tor, hr){
