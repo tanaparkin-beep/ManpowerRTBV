@@ -1556,7 +1556,7 @@ function employeeSkillsDetails(p){
   return `<details class="employee-skills"><summary>สกิลและใบรับรอง (${p.workSkills.length})</summary><dl>${p.workSkills.map(s=>`<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}</dl><small>ข้อมูลจากไฟล์รายชื่อ 9.2.26-8</small></details>`;
 }
 function additionalSkillsDirectory(){
-  if(selected!=='ALL')return '';
+  if(selected!=='ALL'||SCOPED_ESM5)return '';
   const profiles=(RAW.employeeSkillsImport?.profiles||PUB.employeeSkillsImport?.profiles||[]).filter(p=>p.databaseStatus==='unassigned'&&(!searchQ||normS(p.name+' '+p.emp+' '+p.skills.map(s=>s.label+' '+s.value).join(' ')).includes(normS(searchQ))));
   if(!profiles.length)return '';
   return `<details class="employee-skills skill-directory"><summary>ฐานข้อมูลสกิลเพิ่มเติม ยังไม่จัดลงผัง (${profiles.length} คน)</summary>${profiles.map(p=>`<article><b>${esc(p.name)}</b> <span class="p-id">${esc(p.emp)}</span><div class="h2sub">ยังไม่ระบุ Structure และทีม</div>${employeeSkillsDetails({...p,workSkills:p.skills})}</article>`).join('')}</details>`;
